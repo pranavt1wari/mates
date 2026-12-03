@@ -1,0 +1,21 @@
+site_name: MATES
+site_description: Project documentation for the MATES taste-based social discovery app.
+site_url: https://pranavt1wari.github.io/mates/
+repo_url: https://github.com/pranavt1wari/mates
+repo_name: pranavt1wari/mates
+docs_dir: docs
+site_dir: site
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
+  - Implementation status: IMPLEMENTATION_STATUS.md
+  - Taste Wrapped and Plot Twist: TASTE_WRAPPED_AND_PLOT_TWIST.md
+  - Music power: MUSIC_POWER.md
+  - Twilio Verify setup: TWILIO_VERIFY_SETUP.md
+  - Free presentation OTP: FREE_PRESENTATION_OTP.md
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
