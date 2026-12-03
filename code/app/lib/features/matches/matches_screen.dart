@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'dart:async';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,11 +15,62 @@ import '../discovery/discovery_models.dart';
 import '../graph/graph_controller.dart';
 import '../notifications/notifications.dart';
 
+<<<<<<< HEAD
 class MatchesScreen extends ConsumerWidget {
   const MatchesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+=======
+class MatchesScreen extends ConsumerStatefulWidget {
+  const MatchesScreen({super.key});
+
+  @override
+  ConsumerState<MatchesScreen> createState() => _MatchesScreenState();
+}
+
+class _MatchesScreenState extends ConsumerState<MatchesScreen> with WidgetsBindingObserver {
+  Timer? _refreshTimer;
+  bool _refreshing = false;
+  bool _active = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    _refreshTimer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
+  }
+
+  Future<void> _refresh() async {
+    if (!mounted || !_active || _refreshing || ModalRoute.of(context)?.isCurrent == false) return;
+    _refreshing = true;
+    try {
+      await Future.wait([
+        ref.read(requestsControllerProvider.notifier).refresh(),
+        ref.read(matchesControllerProvider.notifier).refresh(),
+      ]);
+    } on Exception {
+      // Keep the last successful list visible; the next refresh retries.
+    } finally { _refreshing = false; }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _active = state == AppLifecycleState.resumed;
+    if (_active) _refresh();
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     final async = ref.watch(matchesControllerProvider);
     final text = Theme.of(context).textTheme;
 
@@ -24,7 +79,11 @@ class MatchesScreen extends ConsumerWidget {
         child: RefreshIndicator(
           color: Palette.of(context).music,
           backgroundColor: Palette.of(context).surface,
+<<<<<<< HEAD
           onRefresh: () => ref.read(matchesControllerProvider.notifier).refresh(),
+=======
+          onRefresh: _refresh,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           child: PageShell(
             child: CustomScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -36,7 +95,11 @@ class MatchesScreen extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Matches', style: text.headlineMedium),
+<<<<<<< HEAD
                         const _ActivityBell(),
+=======
+                        Row(children: [IconButton(tooltip: 'Refresh matches and requests', onPressed: _refresh, icon: const Icon(Icons.refresh)), const _ActivityBell()]),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                       ],
                     ),
                   ),
@@ -139,7 +202,11 @@ class _MatchRow extends StatelessWidget {
                   children: [
                     Row(
                       children: [
+<<<<<<< HEAD
                         Text(match.user.displayName, style: text.titleSmall),
+=======
+                        Flexible(child: Text(match.user.displayName, style: text.titleSmall, overflow: TextOverflow.ellipsis)),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                         if (match.unread) ...[
                           const SizedBox(width: 7),
                           Container(
@@ -166,7 +233,11 @@ class _MatchRow extends StatelessWidget {
                   ],
                 ),
               ),
+<<<<<<< HEAD
               Icon(Icons.chevron_right_rounded, color: Palette.of(context).faint, size: 20),
+=======
+              TextButton(onPressed: () => context.push('/chat/${match.matchId}', extra: match), child: const Text('Chat')),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ],
           ),
         ),

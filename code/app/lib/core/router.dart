@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+import '../features/stories/taste_story_screen.dart';
+import '../features/matches/conversation_screen.dart';
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,10 +17,15 @@ import '../features/discovery/discovery_screen.dart';
 import '../features/graph/communities_screen.dart';
 import '../features/graph/drops_screen.dart';
 import '../features/graph/requests_screen.dart';
+<<<<<<< HEAD
 import '../features/graph/room_chat_screen.dart';
 import '../features/graph/saved_screen.dart';
 import '../features/notifications/notifications.dart';
 import '../features/matches/chat_screen.dart';
+=======
+import '../features/graph/saved_screen.dart';
+import '../features/notifications/notifications.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import '../features/matches/matches_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/onboarding/taste_step_screen.dart';
@@ -44,7 +55,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (auth.isLoading || !auth.hasValue) return path == '/' ? null : '/';
 
       final signedIn = auth.value is SignedIn;
+<<<<<<< HEAD
       final onAuthRoute = path == '/' || path == '/sign-in' || path == '/verify';
+=======
+      final onAuthRoute =
+          path == '/' || path == '/sign-in' || path == '/verify';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
       if (!signedIn) return onAuthRoute && path != '/' ? null : '/sign-in';
 
@@ -55,10 +71,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       // An account with no taste can only ever see 0% against everyone, so
       // treat that as unfinished onboarding even if the stage says otherwise
       // (older accounts predate the taste step).
+<<<<<<< HEAD
       final needsTaste =
           user.onboardingStage == 'taste' || user.tasteProfileCompleteness == 0;
 
       if (!user.hasFinishedOnboarding || needsTaste) {
+=======
+      final needsBasics = user.onboardingStage == 'basics' || user.name == null;
+      final needsTaste =
+          !needsBasics &&
+          (user.onboardingStage == 'taste' ||
+              user.tasteProfileCompleteness == 0);
+
+      if (needsBasics || !user.hasFinishedOnboarding || needsTaste) {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         final next = needsTaste ? '/onboarding/taste' : '/onboarding';
         return path == next ? null : next;
       }
@@ -79,22 +105,48 @@ final routerProvider = Provider<GoRouter>((ref) {
         },
       ),
       GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+<<<<<<< HEAD
       GoRoute(path: '/onboarding/taste', builder: (_, _) => const TasteStepScreen()),
+=======
+      GoRoute(
+        path: '/onboarding/taste',
+        builder: (_, _) => const TasteStepScreen(),
+      ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
       ShellRoute(
         navigatorKey: _shellKey,
         builder: (context, state, child) =>
             TabShell(location: state.uri.path, child: child),
         routes: [
+<<<<<<< HEAD
           GoRoute(path: '/discover', builder: (_, _) => const DiscoveryScreen()),
           GoRoute(path: '/drops', builder: (_, _) => const DropsScreen()),
           GoRoute(path: '/communities', builder: (_, _) => const CommunitiesScreen()),
+=======
+          GoRoute(
+            path: '/discover',
+            builder: (_, _) => const DiscoveryScreen(),
+          ),
+          GoRoute(path: '/drops', builder: (_, _) => const DropsScreen()),
+          GoRoute(
+            path: '/communities',
+            builder: (_, _) => const CommunitiesScreen(),
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           GoRoute(path: '/matches', builder: (_, _) => const MatchesScreen()),
           GoRoute(path: '/taste', builder: (_, _) => const TasteHomeScreen()),
         ],
       ),
 
       GoRoute(
+<<<<<<< HEAD
+=======
+        path: '/taste-wrapped',
+        builder: (_, _) => const TasteStoryScreen(),
+      ),
+      GoRoute(
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         path: '/taste/:domain',
         builder: (_, state) => TasteSearchScreen(
           domain: TasteDomain.fromId(state.pathParameters['domain'] ?? 'music'),
@@ -108,12 +160,25 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/requests', builder: (_, _) => const RequestsScreen()),
       GoRoute(path: '/saved', builder: (_, _) => const SavedScreen()),
+<<<<<<< HEAD
       GoRoute(path: '/activity', builder: (_, _) => const NotificationsScreen()),
       GoRoute(
         path: '/rooms/:id/chat',
         builder: (_, state) => RoomChatScreen(
           communityId: state.pathParameters['id'] ?? '',
           communityName: state.uri.queryParameters['name'],
+=======
+      GoRoute(
+        path: '/activity',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/rooms/:id/chat',
+        builder: (_, state) => ConversationScreen(
+          room: true,
+          id: state.pathParameters['id'] ?? '',
+          title: state.uri.queryParameters['name'],
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         ),
       ),
       GoRoute(
@@ -123,9 +188,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/chat/:matchId',
+<<<<<<< HEAD
         builder: (_, state) => ChatScreen(
           matchId: state.pathParameters['matchId'] ?? '',
           match: state.extra as MatchSummary?,
+=======
+        builder: (_, state) => ConversationScreen(
+          room: false,
+          id: state.pathParameters['matchId'] ?? '',
+          title: (state.extra as MatchSummary?)?.user.displayName,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         ),
       ),
     ],
@@ -151,8 +223,12 @@ class _SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     return const Scaffold(
       body: Center(child: AnimatedMatesMark(size: 96)),
     );
+=======
+    return const Scaffold(body: Center(child: AnimatedMatesMark(size: 96)));
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   }
 }

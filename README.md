@@ -1,11 +1,34 @@
+<<<<<<< HEAD
+=======
+## MATES Originals update
+
+Taste Wrapped, playful music-taste statuses, Replay Capsules, and The Plot Twist blind conversation game are now included. No music-service linking is needed. See [feature guide](docs/TASTE_WRAPPED_AND_PLOT_TWIST.md) for where to find them and how to run the updated ZIP.
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 # MATES
 
 A cross-domain taste-matching app: match people on **music + movies + books**,
 and give them a concrete reason to start a conversation.
 
+<<<<<<< HEAD
 **Status: proposal complete.** Every component from the UCS503P proposal is built
 and working end to end — see [PROPOSAL_COVERAGE.md](PROPOSAL_COVERAGE.md) for the
 clause-by-clause mapping.
+=======
+**Status: local development prototype.** See [implementation status](docs/IMPLEMENTATION_STATUS.md) for tested capabilities, validation limits, and remaining roadmap work.
+
+## Quick local presentation
+
+On your own computer, with Node.js 22+ and Flutter (Dart >=3.13.3) installed:
+
+```bash
+bash scripts/demo.sh
+```
+
+Wait for Flutter to start serving, then open `http://localhost:8080` in a browser **on that computer**. Select Phone, enter an international number, and verify the code prefilled by the local server. No SMS is sent. Keep the terminal open. This command does not make the app accessible on an iPhone or another computer.
+
+For a two-person demonstration, use a normal browser window and an incognito/private window with different phone numbers. Complete both profiles, select shared favourites, then send/accept a connection request or join the same room.
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 ## Stack
 
@@ -15,7 +38,11 @@ clause-by-clause mapping.
 | Backend | Node 20+, TypeScript, Fastify 5 | REST, TypeBox schemas, OpenAPI generated |
 | Database | PostgreSQL | PGlite (embedded WASM Postgres) for local dev, real Postgres via `DATABASE_URL` |
 | Auth | Email/phone OTP + JWT | Own implementation, no third-party auth dependency |
+<<<<<<< HEAD
 | Tests | vitest (server), flutter_test (app) | 38 server + 7 app |
+=======
+| Tests | vitest (server), flutter_test (app) | see current test output |
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 ### Taste sources (no API keys required)
 
@@ -35,6 +62,7 @@ Two terminals.
 **Backend** — no database install required; PGlite persists to `server/.pgdata/`:
 
 ```bash
+<<<<<<< HEAD
 cd server && npm install && npm run seed && npm start
 ```
 
@@ -45,17 +73,38 @@ cd app && flutter run
 ```
 
 On a dev server the OTP is printed to the server log *and* prefilled in the
+=======
+cd code/server && npm ci && npm start
+```
+
+**App** — talks to `http://127.0.0.1:4000` by default:
+
+```bash
+cd code/app && flutter run -d web-server --web-hostname 127.0.0.1 --dart-define=WAVELENGTH_API_URL=http://127.0.0.1:4000
+```
+
+On the localhost-only dev server the OTP is printed to the server log *and* prefilled in the
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 app's code field, so you can complete sign-in with no SMS provider.
 
 ### Useful commands
 
 ```bash
+<<<<<<< HEAD
 cd server && npm test          # 59 tests: auth, compatibility, connections, drops, communities
 cd server && npm run typecheck # tsc --noEmit
 cd server && npm run migrate   # apply migrations
 cd server && npm run openapi   # regenerate shared/openapi.json
 cd app && flutter analyze      # 0 issues
 cd app && flutter test         # widget + API integration tests
+=======
+cd code/server && npm test          # server regression suite
+cd code/server && npm run typecheck # tsc --noEmit
+cd code/server && npm run migrate   # apply migrations
+cd code/server && npm run openapi   # regenerate shared/openapi.json
+cd code/app && flutter analyze      # requires the Flutter SDK
+cd code/app && flutter test         # widget + API integration tests
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 ```
 
 `app/test/api_integration_test.dart` exercises the real Dart client against a

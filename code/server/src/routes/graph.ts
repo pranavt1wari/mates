@@ -15,7 +15,11 @@ import {
   listUserDrops,
   react,
 } from '../services/drops.js';
+<<<<<<< HEAD
 import { listRoomMessages, sendRoomMessage } from '../services/roomChat.js';
+=======
+import { conversationPage, postConversationMessage } from '../services/conversations.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import {
   getCommunity,
   joinCommunity,
@@ -377,12 +381,21 @@ export const graphRoutes: FastifyPluginAsync = async (app) => {
         summary: 'Group chat for a room you have joined.',
         security: [{ bearerAuth: [] }],
         params: Type.Object({ id: Type.String() }),
+<<<<<<< HEAD
         response: { 200: Type.Object({ messages: Type.Array(RoomMessageSchema) }) },
+=======
+        querystring: Type.Object({ before: Type.Optional(Type.String({ format: 'uuid' })) }),
+        response: { 200: Type.Object({ messages: Type.Array(RoomMessageSchema), nextCursor: Type.Union([Type.String(),Type.Null()]) }) },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       },
     },
     async (req) => {
       const { id } = req.params as { id: string };
+<<<<<<< HEAD
       return { messages: await listRoomMessages(app.db, id, req.userId) };
+=======
+      return conversationPage(app.db, 'room', id, req.userId, (req.query as {before?:string}).before);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     },
   );
 
@@ -394,14 +407,23 @@ export const graphRoutes: FastifyPluginAsync = async (app) => {
         tags: ['communities'],
         security: [{ bearerAuth: [] }],
         params: Type.Object({ id: Type.String() }),
+<<<<<<< HEAD
         body: Type.Object({ content: Type.String({ minLength: 1, maxLength: 2000 }) }),
+=======
+        body: Type.Object({ content: Type.String({ minLength: 1, maxLength: 2000 }), clientId: Type.Optional(Type.String({minLength:1,maxLength:80})) }),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         response: { 200: RoomMessageSchema },
       },
     },
     async (req) => {
       const { id } = req.params as { id: string };
+<<<<<<< HEAD
       const { content } = req.body as { content: string };
       return sendRoomMessage(app.db, id, req.userId, content);
+=======
+      const { content, clientId } = req.body as { content: string; clientId?:string };
+      return postConversationMessage(app.db, 'room', id, req.userId, content, clientId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     },
   );
 };

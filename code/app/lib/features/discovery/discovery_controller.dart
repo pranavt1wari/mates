@@ -23,18 +23,36 @@ class DiscoveryController extends AsyncNotifier<List<CompatibilityCard>> {
 
   /// Returns what the like produced: an instant connection (when they had
   /// already requested you) or a pending request.
+<<<<<<< HEAD
   Future<SwipeOutcome> swipe(CompatibilityCard card, {required bool like}) async {
+=======
+  Future<SwipeOutcome> swipe(CompatibilityCard card, {required bool like, String? message}) async {
+    final previous = state;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     final remaining = <CompatibilityCard>[...?state.value]
       ..removeWhere((c) => c.user.id == card.user.id);
     state = AsyncData(remaining);
 
+<<<<<<< HEAD
     final outcome = await _repo.swipe(card.user.id, like: like);
+=======
+    late final SwipeOutcome outcome;
+    try { outcome = await _repo.swipe(card.user.id, like: like, message: message); }
+    on Exception { state = previous; rethrow; }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     if (outcome.matchId != null) ref.invalidate(matchesControllerProvider);
 
     // Top the queue back up when it runs low rather than showing an empty state.
     if (remaining.length <= 2) {
+<<<<<<< HEAD
       final fresh = await _repo.feed(ref.read(discoveryFiltersProvider).toQuery());
       if (fresh.isNotEmpty) state = AsyncData(fresh);
+=======
+      try {
+        final fresh = await _repo.feed(ref.read(discoveryFiltersProvider).toQuery());
+        if (fresh.isNotEmpty) state = AsyncData(fresh);
+      } on Exception { /* Existing cards remain usable; refresh can retry. */ }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     }
     return outcome;
   }
@@ -55,12 +73,24 @@ final discoveryControllerProvider =
     AsyncNotifierProvider<DiscoveryController, List<CompatibilityCard>>(DiscoveryController.new);
 
 class MatchesController extends AsyncNotifier<List<MatchSummary>> {
+<<<<<<< HEAD
+=======
+  int _refreshVersion = 0;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   @override
   Future<List<MatchSummary>> build() =>
       ref.read(discoveryRepositoryProvider).matches();
 
+<<<<<<< HEAD
   Future<void> refresh() async =>
       state = AsyncData(await ref.read(discoveryRepositoryProvider).matches());
+=======
+  Future<void> refresh() async {
+    final version = ++_refreshVersion;
+    final matches = await ref.read(discoveryRepositoryProvider).matches();
+    if (ref.mounted && version == _refreshVersion) state = AsyncData(matches);
+  }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 final matchesControllerProvider =

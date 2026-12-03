@@ -21,9 +21,15 @@ class VerifyScreen extends ConsumerStatefulWidget {
 }
 
 class _VerifyScreenState extends ConsumerState<VerifyScreen> {
+<<<<<<< HEAD
   late final TextEditingController _controller =
       TextEditingController(text: widget.devCode ?? '');
   bool _verifying = false;
+=======
+  late final TextEditingController _controller = TextEditingController();
+  bool _verifying = false;
+  bool _resending = false;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   String? _error;
 
   @override
@@ -46,7 +52,13 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
 
     try {
       // On success the router redirects automatically off the auth state.
+<<<<<<< HEAD
       await ref.read(authControllerProvider.notifier).verifyOtp(widget.identifier, code);
+=======
+      await ref
+          .read(authControllerProvider.notifier)
+          .verifyOtp(widget.identifier, code);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -55,6 +67,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
   }
 
   Future<void> _resend() async {
+<<<<<<< HEAD
     try {
       final result = await ref.read(authControllerProvider.notifier).requestOtp(widget.identifier);
       if (!mounted) return;
@@ -66,6 +79,25 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
           .showSnackBar(const SnackBar(content: Text('New code sent.')));
     } on ApiException catch (e) {
       if (mounted) setState(() => _error = e.message);
+=======
+    if (_resending) return;
+    setState(() => _resending = true);
+    try {
+      await ref
+          .read(authControllerProvider.notifier)
+          .requestOtp(widget.identifier);
+      if (!mounted) return;
+      setState(() {
+        _error = null;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('New local code generated.')),
+      );
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _resending = false);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     }
   }
 
@@ -77,6 +109,7 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
       appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
       body: SafeArea(
         child: PageShell(
+<<<<<<< HEAD
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -140,6 +173,72 @@ class _VerifyScreenState extends ConsumerState<VerifyScreen> {
                 ),
               ),
             ],
+=======
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                Text('Enter your code', style: text.displaySmall),
+                const SizedBox(height: 12),
+                Text(
+                  'Enter the 6-digit code.',
+                  style: text.bodyMedium?.copyWith(
+                    color: Palette.of(context).muted,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                TextField(
+                  controller: _controller,
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(6),
+                  ],
+                  style: const TextStyle(
+                    fontSize: 28,
+                    letterSpacing: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  textAlign: TextAlign.center,
+                  onSubmitted: (_) => _submit(),
+                  decoration: const InputDecoration(hintText: '······'),
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _error!,
+                    style: text.bodyMedium?.copyWith(color: MateColors.danger),
+                  ),
+                ],
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: _verifying ? null : _submit,
+                  child: _verifying
+                      ? SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Palette.of(context).ink,
+                          ),
+                        )
+                      : const Text('Continue'),
+                ),
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton(
+                    onPressed: _verifying || _resending ? null : _resend,
+                    child: Text(
+                      'Generate a new code',
+                      style: TextStyle(color: Palette.of(context).muted),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           ),
         ),
       ),

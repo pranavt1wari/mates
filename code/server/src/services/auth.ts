@@ -7,6 +7,21 @@ import { newId } from '../lib/ids.js';
 import { normaliseIdentifier, type Channel } from '../lib/identifier.js';
 
 const secretKey = new TextEncoder().encode(config.jwtSecret);
+<<<<<<< HEAD
+=======
+const twilioEnabled = () => Boolean(config.twilioAccountSid && config.twilioAuthToken && config.twilioVerifyServiceSid);
+async function twilioVerify(path: string, params: Record<string, string>): Promise<{ status?: string }> {
+  const auth = Buffer.from(`${config.twilioAccountSid}:${config.twilioAuthToken}`).toString('base64');
+  const response = await fetch(`https://verify.twilio.com/v2/Services/${config.twilioVerifyServiceSid}/${path}`, {
+    method: 'POST',
+    headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(params),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new ApiError(502, 'otp_provider_failed', 'The phone verification service is unavailable. Try again.');
+  return response.json() as Promise<{ status?: string }>;
+}
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 /** Codes are stored only as a salted hash - a DB leak must not yield live OTPs. */
 function hashCode(code: string, identifier: string): string {
@@ -23,6 +38,10 @@ function constantTimeEquals(a: string, b: string): boolean {
 export interface RequestOtpResult {
   channel: Channel;
   expiresInSeconds: number;
+<<<<<<< HEAD
+=======
+  delivery: 'sms' | 'local';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   /** Populated only when DEV_ECHO_OTP is on. Never set in production. */
   devCode?: string;
 }
@@ -49,15 +68,26 @@ export async function requestOtp(db: Db, rawIdentifier: string): Promise<Request
     [newId(), identifier, channel, hashCode(code, identifier), expiresAt.toISOString()],
   );
 
+<<<<<<< HEAD
   // TODO(phase1): send via a real SMS/email provider.
   if (config.devEchoOtp) {
+=======
+  if (channel === 'phone' && twilioEnabled()) {
+    await twilioVerify('Verifications', { To: identifier, Channel: 'sms' });
+  } else if (config.devEchoOtp) {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     console.log(`[auth] OTP for ${identifier}: ${code}`);
   }
 
   return {
     channel,
     expiresInSeconds: config.otpTtlSeconds,
+<<<<<<< HEAD
     ...(config.devEchoOtp ? { devCode: code } : {}),
+=======
+    delivery: channel === 'phone' && twilioEnabled() ? 'sms' : 'local',
+    ...(!twilioEnabled() && config.devEchoOtp ? { devCode: code } : {}),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   };
 }
 
@@ -101,23 +131,47 @@ export async function verifyOtp(
     throw ApiError.tooMany('otp_attempts_exceeded', 'Too many attempts. Request a new code.');
   }
 
+<<<<<<< HEAD
   if (!constantTimeEquals(record.code_hash, hashCode(code.trim(), identifier))) {
     await db.query('UPDATE auth_otp_codes SET attempts = attempts + 1 WHERE id = $1', [record.id]);
+=======
+  const valid = channel === 'phone' && twilioEnabled()
+    ? (await twilioVerify('VerificationCheck', { To: identifier, Code: code.trim() })).status === 'approved'
+    : constantTimeEquals(record.code_hash, hashCode(code.trim(), identifier));
+  if (!valid) {
+    await db.query('UPDATE auth_otp_codes SET attempts = attempts + 1 WHERE id = $1 AND consumed_at IS NULL', [record.id]);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     throw genericFailure;
   }
 
   return db.transaction(async (tx) => {
+<<<<<<< HEAD
     await tx.query('UPDATE auth_otp_codes SET consumed_at = now() WHERE id = $1', [record.id]);
 
     const column = channel === 'email' ? 'email' : 'phone';
     const { rows: existing } = await tx.query<{ id: string; onboarding_stage: string }>(
       `SELECT id, onboarding_stage FROM users WHERE ${column} = $1`,
+=======
+    const claimed = await tx.query<{ id: string }>(
+      `UPDATE auth_otp_codes SET consumed_at = now()
+       WHERE id = $1 AND consumed_at IS NULL AND expires_at > now() AND attempts < $2
+       RETURNING id`, [record.id, config.otpMaxAttempts]);
+    if (!claimed.rows.length) throw genericFailure;
+
+    const column = channel === 'email' ? 'email' : 'phone';
+    const { rows: existing } = await tx.query<{ id: string; onboarding_stage: string; session_version: number }>(
+      `SELECT id, onboarding_stage, session_version FROM users WHERE ${column} = $1`,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       [identifier],
     );
 
     if (existing[0]) {
       return {
+<<<<<<< HEAD
         token: await issueToken(existing[0].id),
+=======
+        token: await issueToken(existing[0].id,existing[0].session_version),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         userId: existing[0].id,
         isNewUser: false,
         onboardingStage: existing[0].onboarding_stage,
@@ -138,8 +192,13 @@ export async function verifyOtp(
   });
 }
 
+<<<<<<< HEAD
 export async function issueToken(userId: string): Promise<string> {
   return new SignJWT({ sub: userId })
+=======
+export async function issueToken(userId: string, version = 0): Promise<string> {
+  return new SignJWT({ sub: userId, version })
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setIssuer(config.jwtIssuer)
@@ -147,10 +206,21 @@ export async function issueToken(userId: string): Promise<string> {
     .sign(secretKey);
 }
 
+<<<<<<< HEAD
 export async function verifyToken(token: string): Promise<string> {
   try {
     const { payload } = await jwtVerify(token, secretKey, { issuer: config.jwtIssuer });
     if (!payload.sub) throw new Error('missing sub');
+=======
+export async function verifyToken(token: string, db?: Db): Promise<string> {
+  try {
+    const { payload } = await jwtVerify(token, secretKey, { issuer: config.jwtIssuer });
+    if (!payload.sub) throw new Error('missing sub');
+    if(db){
+      const account=await db.query<{session_version:number}>('SELECT session_version FROM users WHERE id=$1',[payload.sub]);
+      if(!account.rows[0] || account.rows[0].session_version !== (payload.version??0))throw new Error('session revoked');
+    }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     return payload.sub;
   } catch {
     throw ApiError.unauthorized('invalid_token', 'Your session has expired. Sign in again.');

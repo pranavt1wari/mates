@@ -97,6 +97,7 @@ export async function loadTasteProfile(db: Db, userId: string): Promise<UserTast
 
 /** Platform-wide favourite counts, for the inverse-popularity weighting. */
 export async function loadPopularityIndex(db: Db): Promise<PopularityIndex> {
+<<<<<<< HEAD
   const { rows: userCount } = await db.query<{ count: string }>(
     'SELECT count(*)::text AS count FROM users',
   );
@@ -108,4 +109,30 @@ export async function loadPopularityIndex(db: Db): Promise<PopularityIndex> {
   for (const row of rows) counts[row.item_key] = Number(row.user_count);
 
   return { totalUsers: Math.max(Number(userCount[0]?.count ?? 1), 1), counts };
+=======
+  const { rows: userCount }=await db.query<{count:string}>('SELECT count(*)::text AS count FROM users WHERE NOT is_synthetic');
+  const counts:Record<string,number>={};
+  for(const domain of DOMAINS){
+    const {table,column}=DOMAIN_TABLE[domain];
+    const {rows}=await db.query<{key:string;count:string}>(`SELECT item->>'key' AS key,count(DISTINCT p.user_id)::text AS count
+      FROM ${table} p JOIN users u ON u.id=p.user_id
+      LEFT JOIN privacy_settings v ON v.user_id=p.user_id
+      CROSS JOIN LATERAL jsonb_array_elements(p.${column}) item
+      WHERE NOT u.is_synthetic AND COALESCE(v.${domain}_visibility,'full')='full'
+      GROUP BY item->>'key'`);
+    for(const row of rows)counts[row.key]=Number(row.count);
+  }
+  return {totalUsers:Math.max(Number(userCount[0]?.count??1),1),counts};
+}
+
+export async function loadVisibleTasteProfile(db: Db, userId: string): Promise<UserTasteProfile> {
+ const profile=await loadTasteProfile(db,userId);
+ const {rows}=await db.query<Record<string,string>>('SELECT * FROM privacy_settings WHERE user_id=$1',[userId]);
+ for(const domain of DOMAINS) {
+  const visibility=rows[0]?.[`${domain}_visibility`]??'full';
+  if(visibility==='hidden') profile[domain]={present:false,items:[],vector:{},styleVector:{}};
+  if(visibility==='aggregate') profile[domain]={...profile[domain],items:[], vector:Object.fromEntries(Object.entries(profile[domain].vector).filter(([k])=>!k.startsWith('by:')))};
+ }
+ return profile;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }

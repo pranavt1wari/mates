@@ -12,9 +12,16 @@ void main() {
       ),
     );
 
+<<<<<<< HEAD
     expect(find.text('Find people who\nget your taste.'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Send me a code'), findsOneWidget);
+=======
+    expect(find.text('Phone'), findsOneWidget);
+    expect(find.text('Phone number with country code'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('Generate local code'), findsOneWidget);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   });
 
   testWidgets('sign-in does not navigate on an empty identifier', (tester) async {
@@ -24,7 +31,11 @@ void main() {
       ),
     );
 
+<<<<<<< HEAD
     await tester.tap(find.text('Send me a code'));
+=======
+    await tester.tap(find.text('Generate local code'));
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     await tester.pump();
 
     // Still on the sign-in screen, no error, no request fired.

@@ -37,9 +37,16 @@ class DiscoveryRepository {
     return json['narrative'] as String? ?? '';
   }
 
+<<<<<<< HEAD
   Future<SwipeOutcome> swipe(String targetId, {required bool like}) async {
     final json = await _client.post('/swipe', body: {
       'targetId': targetId,
+=======
+  Future<SwipeOutcome> swipe(String targetId, {required bool like, String? message}) async {
+    final json = await _client.post('/swipe', body: {
+      'targetId': targetId,
+      if(message != null) 'message': message,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       'direction': like ? 'like' : 'pass',
     });
     return SwipeOutcome(

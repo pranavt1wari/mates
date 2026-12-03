@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { config } from '../config.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import { Type } from '@sinclair/typebox';
 import type { FastifyPluginAsync } from 'fastify';
 import { bootstrapPool } from '../services/bootstrap.js';
@@ -59,7 +63,11 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
         },
       },
     },
+<<<<<<< HEAD
     async (req) => bootstrapPool(app.db, req.userId),
+=======
+    async (req) => config.demoMode ? bootstrapPool(app.db, req.userId) : { created: 0, matches: 0, requests: 0 },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   );
 
   app.post(
@@ -79,6 +87,10 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
         },
       },
     },
+<<<<<<< HEAD
     async (req) => bootstrapPool(app.db, req.userId, true),
+=======
+    async (req) => config.demoMode ? bootstrapPool(app.db, req.userId, true) : { created: 0, matches: 0, requests: 0 },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   );
 };

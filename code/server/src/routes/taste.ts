@@ -37,6 +37,15 @@ const TasteProfile = Type.Object({
 });
 
 export const tasteRoutes: FastifyPluginAsync = async (app) => {
+<<<<<<< HEAD
+=======
+  app.post('/me/taste/import', {onRequest:[app.authenticate],schema:{body:Type.Object({items:Type.Array(Type.Object({domain:Type.Union([Type.Literal('music'),Type.Literal('movie'),Type.Literal('book')]),key:Type.String({minLength:1,maxLength:300}),label:Type.String({minLength:1,maxLength:160}),meta:Type.Optional(TasteMeta)}),{minItems:1,maxItems:100})})}},async(req)=>{
+    const {items}=req.body as {items:Array<{domain:'music'|'movie'|'book';key:string;label:string;meta?:{genres?:string[];year?:number;creator?:string}}>};
+    await app.db.transaction(async(tx)=>{for(const item of items)await addTasteItem(tx,req.userId,item.domain,item);});
+    return getTasteProfile(app.db,req.userId);
+  });
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   app.get(
     '/taste/search',
     {

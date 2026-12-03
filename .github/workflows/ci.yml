@@ -12,14 +12,22 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
+<<<<<<< HEAD
         working-directory: server
+=======
+        working-directory: code/server
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+<<<<<<< HEAD
           cache-dependency-path: server/package-lock.json
+=======
+          cache-dependency-path: code/server/package-lock.json
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       - run: npm ci
       - name: Typecheck
         run: npm run typecheck
@@ -32,13 +40,18 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
+<<<<<<< HEAD
         working-directory: app
+=======
+        working-directory: code/app
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+<<<<<<< HEAD
       - run: flutter pub get
       - name: Analyze
         run: flutter analyze
@@ -46,6 +59,27 @@ jobs:
         # The API integration tests skip themselves when no server is running,
         # so this covers the widget tests and the offline client behaviour.
         run: flutter test
+=======
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        working-directory: code/server
+      - name: Start local API
+        working-directory: code/server
+        run: |
+          npm start > /tmp/mates-ci.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4000/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - run: flutter pub get --enforce-lockfile
+      - name: Analyze
+        run: flutter analyze
+      - name: Test
+        run: flutter test --dart-define=REQUIRE_API=true
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   contract:
     name: API contract is current
@@ -56,6 +90,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+<<<<<<< HEAD
           cache-dependency-path: server/package-lock.json
       - run: npm ci
         working-directory: server
@@ -64,3 +99,13 @@ jobs:
         working-directory: server
       - name: Fail if shared/openapi.json is stale
         run: git diff --exit-code shared/openapi.json
+=======
+          cache-dependency-path: code/server/package-lock.json
+      - run: npm ci
+        working-directory: code/server
+      - name: Regenerate
+        run: npm run openapi
+        working-directory: code/server
+      - name: Fail if shared/openapi.json is stale
+        run: git diff --exit-code code/shared/openapi.json
+>>>>>>> f0b5a70 (Mateswrap hosted demo)

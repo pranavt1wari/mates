@@ -42,6 +42,11 @@ export async function emit(
   if (params.actorId && params.actorId === params.userId) return;
 
   try {
+<<<<<<< HEAD
+=======
+    const preferences=await db.query<{notifications_enabled:boolean}>('SELECT notifications_enabled FROM users WHERE id=$1',[params.userId]);
+    if(preferences.rows[0]?.notifications_enabled===false)return;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     await db.query(
       `INSERT INTO notifications (id, user_id, kind, actor_id, target, body)
        VALUES ($1,$2,$3,$4,$5,$6)`,

@@ -40,6 +40,10 @@ dependencies:
   flutter_secure_storage: ^11.1.1
   fl_chart: ^1.2.0
   shared_preferences: ^2.5.5
+<<<<<<< HEAD
+=======
+  image_picker: ^1.1.2
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 dev_dependencies:
   flutter_test:

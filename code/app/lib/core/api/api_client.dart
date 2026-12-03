@@ -13,9 +13,15 @@ String _defaultBaseUrl() {
   const fromEnv = String.fromEnvironment('WAVELENGTH_API_URL');
   if (fromEnv.isNotEmpty) return fromEnv;
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+<<<<<<< HEAD
     return 'http://172.16.79.195:4000';
   }
   return 'http://172.16.79.195:4000';
+=======
+    return 'http://127.0.0.1:4000';
+  }
+  return 'http://127.0.0.1:4000';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 typedef TokenReader = Future<String?> Function();
@@ -55,6 +61,11 @@ class ApiClient {
   Future<Map<String, dynamic>> patch(String path, {Map<String, dynamic>? body}) =>
       _send(() => _dio.patch(path, data: body));
 
+<<<<<<< HEAD
+=======
+  Future<Map<String, dynamic>> deleteAccount() => _send(() => _dio.delete('/me', data: {'confirmation': 'DELETE'}));
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   Future<Map<String, dynamic>> delete(String path, {Map<String, dynamic>? query}) =>
       _send(() => _dio.delete(path, queryParameters: query));
 

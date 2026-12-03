@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { conversationPage, postConversationMessage } from '../services/conversations.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import { Type } from '@sinclair/typebox';
 import type { FastifyPluginAsync } from 'fastify';
 import { ApiError } from '../lib/errors.js';
@@ -23,6 +27,12 @@ const PublicUser = Type.Object({
   city: Type.Union([Type.String(), Type.Null()]),
   bio: Type.Union([Type.String(), Type.Null()]),
   photoUrl: Type.Union([Type.String(), Type.Null()]),
+<<<<<<< HEAD
+=======
+  details: Type.Optional(Type.Record(Type.String(),Type.String())),
+  isDemo: Type.Optional(Type.Boolean()),
+  musicPower: Type.Optional(Type.Object({score:Type.Union([Type.Integer(),Type.Null()]),artists:Type.Integer(),best:Type.Array(Type.Object({artist:Type.String(),score:Type.Integer()}))})),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 });
 
 const Dna = Type.Object({
@@ -38,6 +48,10 @@ const Highlight = Type.Object({ domain: Type.String(), label: Type.String() });
 const DiscoveryCard = Type.Object({
   user: PublicUser,
   overallScore: Type.Integer(),
+<<<<<<< HEAD
+=======
+  evidenceItems: Type.Optional(Type.Integer()),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   music: Type.Union([Type.Integer(), Type.Null()]),
   movie: Type.Union([Type.Integer(), Type.Null()]),
   book: Type.Union([Type.Integer(), Type.Null()]),
@@ -137,6 +151,10 @@ export const socialRoutes: FastifyPluginAsync = async (app) => {
           200: Type.Object({
             user: PublicUser,
             overallScore: Type.Integer(),
+<<<<<<< HEAD
+=======
+            evidenceItems: Type.Optional(Type.Integer()),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             music: Type.Union([Type.Integer(), Type.Null()]),
             movie: Type.Union([Type.Integer(), Type.Null()]),
             book: Type.Union([Type.Integer(), Type.Null()]),
@@ -167,7 +185,12 @@ export const socialRoutes: FastifyPluginAsync = async (app) => {
         summary: 'Like or pass on a candidate. A mutual like creates a match.',
         security: [{ bearerAuth: [] }],
         body: Type.Object({
+<<<<<<< HEAD
           targetId: Type.String(),
+=======
+          targetId: Type.String({format:'uuid'}),
+          message: Type.Optional(Type.String({maxLength:400})),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           direction: Type.Union([Type.Literal('like'), Type.Literal('pass')]),
         }),
         response: {
@@ -180,11 +203,20 @@ export const socialRoutes: FastifyPluginAsync = async (app) => {
       },
     },
     async (req) => {
+<<<<<<< HEAD
       const { targetId, direction } = req.body as {
         targetId: string;
         direction: 'like' | 'pass';
       };
       return recordSwipe(app.db, req.userId, targetId, direction);
+=======
+      const { targetId, direction, message } = req.body as {
+        message?: string;
+        targetId: string;
+        direction: 'like' | 'pass';
+      };
+      return recordSwipe(app.db, req.userId, targetId, direction, message);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     },
   );
 
@@ -230,12 +262,21 @@ export const socialRoutes: FastifyPluginAsync = async (app) => {
         tags: ['matches'],
         security: [{ bearerAuth: [] }],
         params: Type.Object({ matchId: Type.String() }),
+<<<<<<< HEAD
         response: { 200: Type.Object({ messages: Type.Array(MessageSchema) }) },
+=======
+        querystring: Type.Object({before:Type.Optional(Type.String({format:'uuid'}))}),
+        response: { 200: Type.Object({ messages: Type.Array(MessageSchema), nextCursor:Type.Union([Type.String(),Type.Null()]) }) },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       },
     },
     async (req) => {
       const { matchId } = req.params as { matchId: string };
+<<<<<<< HEAD
       return { messages: await listMessages(app.db, matchId, req.userId) };
+=======
+      return conversationPage(app.db, 'match', matchId, req.userId, (req.query as {before?:string}).before);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     },
   );
 
@@ -247,14 +288,23 @@ export const socialRoutes: FastifyPluginAsync = async (app) => {
         tags: ['matches'],
         security: [{ bearerAuth: [] }],
         params: Type.Object({ matchId: Type.String() }),
+<<<<<<< HEAD
         body: Type.Object({ content: Type.String({ minLength: 1, maxLength: 2000 }) }),
+=======
+        body: Type.Object({ content: Type.String({ minLength: 1, maxLength: 2000 }), clientId:Type.Optional(Type.String({minLength:1,maxLength:80})) }),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         response: { 200: MessageSchema },
       },
     },
     async (req) => {
       const { matchId } = req.params as { matchId: string };
+<<<<<<< HEAD
       const { content } = req.body as { content: string };
       return sendMessage(app.db, matchId, req.userId, content);
+=======
+      const { content, clientId } = req.body as { content: string; clientId?:string };
+      return postConversationMessage(app.db, 'match', matchId, req.userId, content, clientId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     },
   );
 

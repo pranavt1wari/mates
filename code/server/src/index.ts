@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { seedCommunities } from './db/seedCommunities.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import { assertProductionSafety, config } from './config.js';
 import { buildApp } from './app.js';
 import { closeDb, getDb } from './db/index.js';
@@ -7,6 +11,10 @@ assertProductionSafety();
 
 const db = await getDb();
 await runMigrations(db);
+<<<<<<< HEAD
+=======
+await seedCommunities(db);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 const app = await buildApp(db);
 

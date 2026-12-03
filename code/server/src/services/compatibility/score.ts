@@ -46,8 +46,22 @@ export function scoreDomain(
   const jaccard = weightedJaccard(a.items, b.items, popularity);
   const style = distributionOverlap(a.styleVector, b.styleVector);
 
+<<<<<<< HEAD
   const raw =
     TERM_WEIGHTS.cosine * cosine + TERM_WEIGHTS.jaccard * jaccard + TERM_WEIGHTS.style * style;
+=======
+  const available = {
+    cosine: Object.keys(a.vector).length > 0 && Object.keys(b.vector).length > 0,
+    jaccard: a.items.length > 0 && b.items.length > 0,
+    style: Object.keys(a.styleVector).length > 0 && Object.keys(b.styleVector).length > 0,
+  };
+  const denominator = (available.cosine ? TERM_WEIGHTS.cosine : 0) +
+    (available.jaccard ? TERM_WEIGHTS.jaccard : 0) + (available.style ? TERM_WEIGHTS.style : 0);
+  const raw = denominator === 0 ? 0 :
+    ((available.cosine ? TERM_WEIGHTS.cosine * cosine : 0) +
+     (available.jaccard ? TERM_WEIGHTS.jaccard * jaccard : 0) +
+     (available.style ? TERM_WEIGHTS.style * style : 0)) / denominator;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   return {
     score: Math.round(clamp01(raw) * 100),
@@ -129,7 +143,11 @@ export function collectDivergenceHighlights(
 
   const oneWay = (from: UserTasteProfile, to: UserTasteProfile) => {
     for (const domain of DOMAINS) {
+<<<<<<< HEAD
       if (!from[domain].present || !to[domain].present) continue;
+=======
+      if (!from[domain].present || !to[domain].present || !from[domain].items.length || !to[domain].items.length) continue;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       const toKeys = new Set(to[domain].items.map((i) => i.key));
       for (const item of from[domain].items) {
         if (toKeys.has(item.key)) continue;

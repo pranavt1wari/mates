@@ -33,7 +33,11 @@ export async function listStarters(
 ): Promise<StarterItem[]> {
   const { table, column } = DOMAIN_SOURCE[domain];
   const { rows } = await db.query<Record<string, unknown>>(
+<<<<<<< HEAD
     `SELECT ${column} AS items FROM ${table}`,
+=======
+    `SELECT p.${column} AS items FROM ${table} p JOIN users u ON u.id=p.user_id LEFT JOIN privacy_settings v ON v.user_id=p.user_id WHERE NOT u.is_synthetic AND COALESCE(v.${domain}_visibility,'full')='full'`,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   );
 
   const byKey = new Map<string, StarterItem>();
@@ -61,7 +65,24 @@ export async function listStarters(
     }
   }
 
+<<<<<<< HEAD
+=======
+  // A small public catalogue keeps first-user onboarding useful offline.
+  for(const label of STARTERS[domain]) {
+   const key=`manual:${domain}:${encodeURIComponent(label.trim().toLowerCase().replace(/\s+/g,' '))}`;
+   if(!byKey.has(key))byKey.set(key,{key,label,popularity:0});
+  }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   return [...byKey.values()]
     .sort((a, b) => b.popularity - a.popularity || a.label.localeCompare(b.label))
     .slice(0, limit);
 }
+<<<<<<< HEAD
+=======
+
+const STARTERS:Record<Domain,string[]>={
+ music:['Radiohead','Taylor Swift','Arijit Singh','A. R. Rahman','The Beatles','Kendrick Lamar','BTS','Lana Del Rey'],
+ movie:['Arrival','Interstellar','Spirited Away','The Lunchbox','3 Idiots','Parasite','The Grand Budapest Hotel','Pather Panchali'],
+ book:['The Hobbit','Pride and Prejudice','The God of Small Things','Dune','The Namesake','The Little Prince','1984','The Alchemist'],
+};
+>>>>>>> f0b5a70 (Mateswrap hosted demo)

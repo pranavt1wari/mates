@@ -8,7 +8,12 @@ function optional(key: string): string | undefined {
 export const config = {
   env: process.env.NODE_ENV ?? 'development',
   port: Number(process.env.PORT ?? 4000),
+<<<<<<< HEAD
   host: process.env.HOST ?? '0.0.0.0',
+=======
+  host: process.env.HOST ?? '127.0.0.1',
+  demoMode: process.env.DEMO_MODE === 'true',
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   /**
    * When set, we talk to a real Postgres server. When absent we fall back to
@@ -30,6 +35,12 @@ export const config = {
   devEchoOtp: (process.env.DEV_ECHO_OTP ?? 'true') === 'true',
   otpTtlSeconds: Number(process.env.OTP_TTL_SECONDS ?? 600),
   otpMaxAttempts: Number(process.env.OTP_MAX_ATTEMPTS ?? 5),
+<<<<<<< HEAD
+=======
+  twilioAccountSid: optional('TWILIO_ACCOUNT_SID'),
+  twilioAuthToken: optional('TWILIO_AUTH_TOKEN'),
+  twilioVerifyServiceSid: optional('TWILIO_VERIFY_SERVICE_SID'),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   // Phase 1+ - requested from the user when the relevant integration lands.
   spotifyClientId: optional('SPOTIFY_CLIENT_ID'),
@@ -42,11 +53,19 @@ export const config = {
 export function assertProductionSafety(): void {
   if (config.env !== 'production') return;
   const problems: string[] = [];
+<<<<<<< HEAD
+=======
+  if (config.demoMode) problems.push('DEMO_MODE must be false in production');
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   if (config.devEchoOtp) problems.push('DEV_ECHO_OTP must be false in production');
   if (config.jwtSecret === 'dev-only-insecure-secret-change-me') {
     problems.push('JWT_SECRET must be set to a real secret in production');
   }
   if (!config.databaseUrl) problems.push('DATABASE_URL must be set in production');
+<<<<<<< HEAD
+=======
+  if (!config.twilioAccountSid || !config.twilioAuthToken || !config.twilioVerifyServiceSid) problems.push('Twilio Verify credentials must be set in production');
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   if (problems.length > 0) {
     throw new Error(`Unsafe production config:\n  - ${problems.join('\n  - ')}`);
   }

@@ -1,9 +1,19 @@
+<<<<<<< HEAD
+=======
+import { config } from '../config.js';
+import { musicPower } from './musicQuiz.js';
+import { assertUnblocked } from './access.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import type { Db } from '../db/index.js';
 import { ApiError } from '../lib/errors.js';
 import { newId, orderPair } from '../lib/ids.js';
 import { computeCompatibility, type CompatibilityResult } from './compatibility/index.js';
 import { computeTasteDna, type TasteDna } from './tasteDna.js';
+<<<<<<< HEAD
 import { loadPopularityIndex, loadTasteProfile } from './tasteVector.js';
+=======
+import { loadPopularityIndex, loadTasteProfile, loadVisibleTasteProfile } from './tasteVector.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 export interface PublicUser {
   id: string;
@@ -13,11 +23,21 @@ export interface PublicUser {
   city: string | null;
   bio: string | null;
   photoUrl: string | null;
+<<<<<<< HEAD
+=======
+  details: Record<string,string>;
+  isDemo: boolean;
+  musicPower?: Awaited<ReturnType<typeof musicPower>>;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 export interface DiscoveryCard {
   user: PublicUser;
   overallScore: number;
+<<<<<<< HEAD
+=======
+  evidenceItems?: number;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   music: number | null;
   movie: number | null;
   book: number | null;
@@ -30,7 +50,11 @@ export interface DiscoveryCard {
 
 async function readPublicUser(db: Db, userId: string): Promise<PublicUser | null> {
   const { rows } = await db.query<Record<string, any>>(
+<<<<<<< HEAD
     `SELECT u.id, u.name, u.age, u.gender, u.city, u.bio, u.photo_url,
+=======
+    `SELECT u.id, u.name, u.age, u.gender, u.city, u.bio, u.photo_url, u.profile_details, u.is_synthetic,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             (SELECT url FROM user_photos p WHERE p.user_id = u.id ORDER BY position LIMIT 1)
               AS gallery_photo
        FROM users u WHERE u.id = $1`,
@@ -38,6 +62,11 @@ async function readPublicUser(db: Db, userId: string): Promise<PublicUser | null
   );
   const u = rows[0];
   if (!u) return null;
+<<<<<<< HEAD
+=======
+  const privacy=await db.query<{music_visibility:string}>('SELECT music_visibility FROM privacy_settings WHERE user_id=$1',[userId]);
+  const power=privacy.rows[0]?.music_visibility==='hidden'?undefined:await musicPower(db,userId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   return {
     id: u.id,
     name: u.name,
@@ -46,6 +75,12 @@ async function readPublicUser(db: Db, userId: string): Promise<PublicUser | null
     city: u.city,
     bio: u.bio,
     photoUrl: u.gallery_photo ?? u.photo_url ?? null,
+<<<<<<< HEAD
+=======
+    details: u.profile_details ?? {},
+    isDemo: u.is_synthetic,
+    musicPower: power ? {...power,best:privacy.rows[0]?.music_visibility==='aggregate'?[]:power.best} : undefined,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   };
 }
 
@@ -88,6 +123,14 @@ export async function buildDiscoveryFeed(
        FROM users u
       WHERE u.id <> $1
         AND u.name IS NOT NULL
+<<<<<<< HEAD
+=======
+        AND NOT u.discovery_paused
+        AND ($7::boolean OR NOT u.is_synthetic)
+        AND (u.intent='friends' OR COALESCE(u.seeking,'everyone')='everyone' OR
+          (u.seeking='men' AND (SELECT gender FROM users WHERE id=$1)='man') OR
+          (u.seeking='women' AND (SELECT gender FROM users WHERE id=$1)='woman'))
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         AND u.taste_profile_completeness > 0
         -- Respect intent pools: 'both' mixes with everyone, otherwise match on intent.
         AND ($2 = 'both' OR u.intent = 'both' OR u.intent = $2)
@@ -100,7 +143,12 @@ export async function buildDiscoveryFeed(
            WHERE (b.blocker_id = $1 AND b.blocked_id = u.id)
               OR (b.blocker_id = u.id AND b.blocked_id = $1)
         )
+<<<<<<< HEAD
       LIMIT 80`,
+=======
+      ORDER BY u.updated_at DESC, u.id
+      LIMIT 200`,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     [
       viewerId,
       viewerIntent,
@@ -108,13 +156,21 @@ export async function buildDiscoveryFeed(
       wantedGender,
       filters.minAge ?? null,
       filters.maxAge ?? null,
+<<<<<<< HEAD
+=======
+      config.demoMode,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     ],
   );
 
   if (candidates.length === 0) return [];
 
   const popularity = await loadPopularityIndex(db);
+<<<<<<< HEAD
   const viewerTaste = await loadTasteProfile(db, viewerId);
+=======
+  const viewerTaste = await loadVisibleTasteProfile(db, viewerId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   const viewerDna = computeTasteDna(viewerTaste, popularity);
 
   const cards: DiscoveryCard[] = [];
@@ -122,12 +178,20 @@ export async function buildDiscoveryFeed(
     const user = await readPublicUser(db, candidate.id);
     if (!user) continue;
 
+<<<<<<< HEAD
     const theirTaste = await loadTasteProfile(db, candidate.id);
+=======
+    const theirTaste = await loadVisibleTasteProfile(db, candidate.id);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     const result = computeCompatibility(viewerTaste, theirTaste, popularity);
 
     cards.push({
       user,
       overallScore: result.overallScore,
+<<<<<<< HEAD
+=======
+      evidenceItems: ['music','movie','book'].reduce((n,d)=>n+Math.min(viewerTaste[d as 'music'].items.length,theirTaste[d as 'music'].items.length),0),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       music: domainScoreOrNull(result.music),
       movie: domainScoreOrNull(result.movie),
       book: domainScoreOrNull(result.book),
@@ -149,7 +213,11 @@ export async function buildDiscoveryFeed(
   // identical every session (spec 3.4).
   return cards
     .filter((c) => c.overallScore >= (filters.minScore ?? 0))
+<<<<<<< HEAD
     .sort((a, b) => b.overallScore - a.overallScore + (Math.random() - 0.5) * 6)
+=======
+    .sort((a, b) => b.overallScore - a.overallScore || a.user.id.localeCompare(b.user.id))
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     .slice(0, limit);
 }
 
@@ -203,6 +271,10 @@ export async function recycleDiscovery(db: Db, viewerId: string): Promise<number
 export interface PairCompatibility {
   user: PublicUser;
   overallScore: number;
+<<<<<<< HEAD
+=======
+  evidenceItems?: number;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   music: number | null;
   movie: number | null;
   book: number | null;
@@ -222,12 +294,21 @@ export async function getPairCompatibility(
   viewerId: string,
   otherId: string,
 ): Promise<PairCompatibility | null> {
+<<<<<<< HEAD
+=======
+  await assertUnblocked(db, viewerId, otherId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   const user = await readPublicUser(db, otherId);
   if (!user) return null;
 
   const popularity = await loadPopularityIndex(db);
+<<<<<<< HEAD
   const viewerTaste = await loadTasteProfile(db, viewerId);
   const theirTaste = await loadTasteProfile(db, otherId);
+=======
+  const viewerTaste = await loadVisibleTasteProfile(db, viewerId);
+  const theirTaste = await loadVisibleTasteProfile(db, otherId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   const result = computeCompatibility(viewerTaste, theirTaste, popularity);
 
   await cacheScore(db, viewerId, otherId, result);
@@ -235,6 +316,10 @@ export async function getPairCompatibility(
   return {
     user,
     overallScore: result.overallScore,
+<<<<<<< HEAD
+=======
+      evidenceItems: ['music','movie','book'].reduce((n,d)=>n+Math.min(viewerTaste[d as 'music'].items.length,theirTaste[d as 'music'].items.length),0),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     music: domainScoreOrNull(result.music),
     movie: domainScoreOrNull(result.movie),
     book: domainScoreOrNull(result.book),
@@ -267,7 +352,13 @@ export async function recordSwipe(
   actorId: string,
   targetId: string,
   direction: 'like' | 'pass',
+<<<<<<< HEAD
 ): Promise<SwipeOutcome> {
+=======
+  message?: string,
+): Promise<SwipeOutcome> {
+  await assertUnblocked(db, actorId, targetId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   if (actorId === targetId) {
     throw ApiError.badRequest('self_swipe', "You can't swipe on yourself.");
   }
@@ -282,7 +373,11 @@ export async function recordSwipe(
   if (direction === 'pass') return { matched: false, matchId: null, requested: false };
 
   const { requestConnection } = await import('./connections.js');
+<<<<<<< HEAD
   const outcome = await requestConnection(db, actorId, targetId);
+=======
+  const outcome = await requestConnection(db, actorId, targetId, message?.trim());
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   switch (outcome.kind) {
     case 'connected':
@@ -451,6 +546,11 @@ export async function blockUser(db: Db, blockerId: string, blockedId: string): P
     'INSERT INTO blocks (blocker_id, blocked_id) VALUES ($1,$2) ON CONFLICT DO NOTHING',
     [blockerId, blockedId],
   );
+<<<<<<< HEAD
+=======
+  await db.query(`UPDATE connection_requests SET status='withdrawn',responded_at=now()
+    WHERE (requester_id=$1 AND recipient_id=$2) OR (requester_id=$2 AND recipient_id=$1)`, [blockerId,blockedId]);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   const [userA, userB] = orderPair(blockerId, blockedId);
   await db.query(
     "UPDATE matches SET status = 'blocked' WHERE user_a_id = $1 AND user_b_id = $2",

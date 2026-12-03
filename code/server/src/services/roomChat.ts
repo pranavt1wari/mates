@@ -1,8 +1,13 @@
+<<<<<<< HEAD
 import type { Db } from '../db/index.js';
 import { ApiError } from '../lib/errors.js';
 import { newId } from '../lib/ids.js';
 
 /** Group chat inside a community. Membership is the gate. */
+=======
+import type { Db } from "../db/index.js";
+import { conversationPage, postConversationMessage } from "./conversations.js";
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 export interface RoomMessage {
   id: string;
   content: string;
@@ -10,6 +15,7 @@ export interface RoomMessage {
   mine: boolean;
   sender: { id: string; name: string | null; photoUrl: string | null };
 }
+<<<<<<< HEAD
 
 async function assertMember(db: Db, communityId: string, userId: string): Promise<void> {
   const { rows } = await db.query<{ community_id: string }>(
@@ -21,11 +27,14 @@ async function assertMember(db: Db, communityId: string, userId: string): Promis
   }
 }
 
+=======
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 export async function listRoomMessages(
   db: Db,
   communityId: string,
   viewerId: string,
 ): Promise<RoomMessage[]> {
+<<<<<<< HEAD
   await assertMember(db, communityId, viewerId);
 
   const { rows } = await db.query<Record<string, any>>(
@@ -47,12 +56,17 @@ export async function listRoomMessages(
   }));
 }
 
+=======
+  return (await conversationPage(db, "room", communityId, viewerId)).messages;
+}
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 export async function sendRoomMessage(
   db: Db,
   communityId: string,
   senderId: string,
   content: string,
 ): Promise<RoomMessage> {
+<<<<<<< HEAD
   await assertMember(db, communityId, senderId);
 
   const trimmed = content.trim();
@@ -79,4 +93,7 @@ export async function sendRoomMessage(
     mine: true,
     sender: { id: senderId, name: rows[0]?.name ?? null, photoUrl: rows[0]?.photo_url ?? null },
   };
+=======
+  return postConversationMessage(db, "room", communityId, senderId, content);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }

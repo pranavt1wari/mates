@@ -36,6 +36,10 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
           city: Type.Optional(Type.String({ maxLength: 80 })),
           bio: Type.Optional(Type.String({ maxLength: 400 })),
           onboardingStage: Type.Optional(Type.String({ maxLength: 30 })),
+<<<<<<< HEAD
+=======
+          photoUrl: Type.Optional(Type.String({ maxLength: 4_000_000 })),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           domainPriority: Type.Optional(
             Type.Object({
               music: Type.Number({ minimum: 0.5, maximum: 3 }),
@@ -59,6 +63,10 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
         bio: 'bio',
         intent: 'intent',
         onboardingStage: 'onboarding_stage',
+<<<<<<< HEAD
+=======
+        photoUrl: 'photo_url',
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       };
 
       const sets: string[] = [];
@@ -162,6 +170,10 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
           [req.userId, value],
         );
       }
+<<<<<<< HEAD
+=======
+      await app.db.query('DELETE FROM compatibility_scores WHERE user_a_id=$1 OR user_b_id=$1',[req.userId]);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       return { ok: true };
     },
   );

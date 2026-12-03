@@ -44,6 +44,10 @@ class _EntranceState extends State<Entrance> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
+=======
+    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     final curve = CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic);
 
     return AnimatedBuilder(

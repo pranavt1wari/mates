@@ -8,6 +8,10 @@ import '../../core/theme.dart';
 import '../../widgets/page_shell.dart';
 import 'taste_controller.dart';
 import 'taste_models.dart';
+<<<<<<< HEAD
+=======
+import 'taste_quiz_screen.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 /// Search-and-add for one taste domain. Shows what's already on the list up
 /// top so adding feels cumulative rather than like a blind search box.
@@ -49,7 +53,14 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
       return;
     }
     // Debounce so we don't hammer the upstream API on every keystroke.
+<<<<<<< HEAD
     _debounce = Timer(const Duration(milliseconds: 350), () => _runSearch(value.trim()));
+=======
+    _debounce = Timer(
+      const Duration(milliseconds: 350),
+      () => _runSearch(value.trim()),
+    );
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   }
 
   Future<void> _runSearch(String query) async {
@@ -58,8 +69,14 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
       _error = null;
     });
     try {
+<<<<<<< HEAD
       final results =
           await ref.read(tasteRepositoryProvider).search(widget.domain, query);
+=======
+      final results = await ref
+          .read(tasteRepositoryProvider)
+          .search(widget.domain, query);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       if (!mounted || _controller.text.trim() != query) return;
       setState(() => _results = results);
     } on ApiException catch (e) {
@@ -75,7 +92,12 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
       await ref.read(tasteControllerProvider.notifier).add(widget.domain, item);
     } on ApiException catch (e) {
       if (mounted) {
+<<<<<<< HEAD
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+=======
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       }
     } finally {
       if (mounted) setState(() => _pending.remove(item.key));
@@ -84,10 +106,20 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
 
   Future<void> _remove(String key) async {
     try {
+<<<<<<< HEAD
       await ref.read(tasteControllerProvider.notifier).remove(widget.domain, key);
     } on ApiException catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+=======
+      await ref
+          .read(tasteControllerProvider.notifier)
+          .remove(widget.domain, key);
+    } on ApiException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.message)));
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       }
     }
   }
@@ -119,7 +151,15 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
                   onChanged: _onQueryChanged,
                   decoration: InputDecoration(
                     hintText: 'Search ${domain.noun}…',
+<<<<<<< HEAD
                     prefixIcon: Icon(Icons.search_rounded, color: Palette.of(context).muted, size: 20),
+=======
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      color: Palette.of(context).muted,
+                      size: 20,
+                    ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     suffixIcon: _searching
                         ? Padding(
                             padding: EdgeInsets.all(14),
@@ -127,7 +167,13 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
                               height: 16,
                               width: 16,
                               child: CircularProgressIndicator(
+<<<<<<< HEAD
                                   strokeWidth: 2, color: Palette.of(context).muted),
+=======
+                                strokeWidth: 2,
+                                color: Palette.of(context).muted,
+                              ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                             ),
                           )
                         : null,
@@ -146,6 +192,7 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
               if (_error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
+<<<<<<< HEAD
                   child: Text(_error!,
                       style: text.bodySmall?.copyWith(color: MateColors.danger)),
                 ),
@@ -153,6 +200,21 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
                 child: _results.isEmpty
                     ? _EmptyState(domain: domain, hasQuery: _controller.text.trim().length >= 2,
                         searching: _searching, available: taste?.available ?? true)
+=======
+                  child: Text(
+                    _error!,
+                    style: text.bodySmall?.copyWith(color: MateColors.danger),
+                  ),
+                ),
+              Expanded(
+                child: _results.isEmpty
+                    ? _EmptyState(
+                        domain: domain,
+                        hasQuery: _controller.text.trim().length >= 2,
+                        searching: _searching,
+                        available: taste?.available ?? true,
+                      )
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     : ListView.separated(
                         padding: const EdgeInsets.only(top: 4, bottom: 28),
                         itemCount: _results.length,
@@ -178,7 +240,15 @@ class _TasteSearchScreenState extends ConsumerState<TasteSearchScreen> {
 }
 
 class _ChosenList extends StatelessWidget {
+<<<<<<< HEAD
   const _ChosenList({required this.domain, required this.items, required this.onRemove});
+=======
+  const _ChosenList({
+    required this.domain,
+    required this.items,
+    required this.onRemove,
+  });
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   final TasteDomain domain;
   final List<TasteItem> items;
@@ -191,7 +261,22 @@ class _ChosenList extends StatelessWidget {
       runSpacing: 7,
       children: [
         for (final item in items)
+<<<<<<< HEAD
           Chip(
+=======
+          InputChip(
+            avatar: domain == TasteDomain.music
+                ? const Icon(Icons.bolt_rounded, size: 16)
+                : null,
+            onPressed: domain == TasteDomain.music
+                ? () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          TasteQuizScreen(item: item, domain: domain),
+                    ),
+                  )
+                : null,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             label: Text(item.label, style: const TextStyle(fontSize: 13)),
             backgroundColor: domain.color.withValues(alpha: 0.13),
             side: BorderSide(color: domain.color.withValues(alpha: 0.35)),
@@ -240,6 +325,7 @@ class _ResultRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+<<<<<<< HEAD
                     Text(item.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -250,6 +336,26 @@ class _ResultRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: text.bodySmall?.copyWith(color: Palette.of(context).muted)),
+=======
+                    Text(
+                      item.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    if (item.subtitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        item.subtitle!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodySmall?.copyWith(
+                          color: Palette.of(context).muted,
+                        ),
+                      ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     ],
                   ],
                 ),
@@ -259,6 +365,7 @@ class _ResultRow extends StatelessWidget {
                 SizedBox(
                   height: 17,
                   width: 17,
+<<<<<<< HEAD
                   child: CircularProgressIndicator(strokeWidth: 2, color: Palette.of(context).muted),
                 )
               else
@@ -267,6 +374,33 @@ class _ResultRow extends StatelessWidget {
                   size: 21,
                   color: added ? domain.color : Palette.of(context).muted,
                 ),
+=======
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Palette.of(context).muted,
+                  ),
+                )
+              else ...[
+                if (domain == TasteDomain.music)
+                  IconButton(
+                    tooltip: 'Play Music Power quiz',
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) =>
+                            TasteQuizScreen(item: item, domain: domain),
+                      ),
+                    ),
+                    icon: const Icon(Icons.bolt_rounded, size: 22),
+                  ),
+                Icon(
+                  added
+                      ? Icons.check_circle_rounded
+                      : Icons.add_circle_outline_rounded,
+                  size: 21,
+                  color: added ? domain.color : Palette.of(context).muted,
+                ),
+              ],
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ],
           ),
         ),
@@ -322,18 +456,39 @@ class _UnavailableNotice extends StatelessWidget {
       decoration: BoxDecoration(
         color: Palette.of(context).surface,
         borderRadius: BorderRadius.circular(15),
+<<<<<<< HEAD
         border: Border.all(color: Palette.of(context).movie.withValues(alpha: 0.3)),
+=======
+        border: Border.all(
+          color: Palette.of(context).movie.withValues(alpha: 0.3),
+        ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+<<<<<<< HEAD
           Icon(Icons.key_off_rounded, color: Palette.of(context).movie, size: 20),
+=======
+          Icon(
+            Icons.key_off_rounded,
+            color: Palette.of(context).movie,
+            size: 20,
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           const SizedBox(height: 11),
           Text('Not connected yet', style: text.titleSmall),
           const SizedBox(height: 6),
           Text(
             reason ?? 'This source needs to be configured on the server.',
+<<<<<<< HEAD
             style: text.bodySmall?.copyWith(color: Palette.of(context).muted, height: 1.4),
+=======
+            style: text.bodySmall?.copyWith(
+              color: Palette.of(context).muted,
+              height: 1.4,
+            ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           ),
         ],
       ),

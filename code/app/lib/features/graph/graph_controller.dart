@@ -10,6 +10,7 @@ final graphRepositoryProvider = Provider<GraphRepository>(
 );
 
 class RequestsController extends AsyncNotifier<List<ConnectionRequest>> {
+<<<<<<< HEAD
   GraphRepository get _repo => ref.read(graphRepositoryProvider);
 
   /// Attempted once per session, not on every empty read.
@@ -31,6 +32,13 @@ class RequestsController extends AsyncNotifier<List<ConnectionRequest>> {
       return requests;
     }
   }
+=======
+  int _refreshVersion = 0;
+  GraphRepository get _repo => ref.read(graphRepositoryProvider);
+
+  @override
+  Future<List<ConnectionRequest>> build() => _repo.incomingRequests();
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   Future<String> accept(ConnectionRequest request) async {
     final matchId = await _repo.accept(request.id);
@@ -46,10 +54,22 @@ class RequestsController extends AsyncNotifier<List<ConnectionRequest>> {
   }
 
   void _drop(String id) {
+<<<<<<< HEAD
     state = AsyncData([...?state.value?.where((r) => r.id != id)]);
   }
 
   Future<void> refresh() async => state = AsyncData(await _repo.incomingRequests());
+=======
+    _refreshVersion++;
+    state = AsyncData([...?state.value?.where((r) => r.id != id)]);
+  }
+
+  Future<void> refresh() async {
+    final version = ++_refreshVersion;
+    final requests = await _repo.incomingRequests();
+    if (ref.mounted && version == _refreshVersion) state = AsyncData(requests);
+  }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 final requestsControllerProvider =

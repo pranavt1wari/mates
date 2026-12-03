@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'dart:async';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +16,62 @@ import 'graph_models.dart';
 
 /// Proposal 4.1: connections are opt-in. Nobody is connected to you until you
 /// accept, so this inbox is the gate.
+<<<<<<< HEAD
 class RequestsScreen extends ConsumerWidget {
   const RequestsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+=======
+class RequestsScreen extends ConsumerStatefulWidget {
+  const RequestsScreen({super.key});
+
+  @override
+  ConsumerState<RequestsScreen> createState() => _RequestsScreenState();
+}
+
+class _RequestsScreenState extends ConsumerState<RequestsScreen> with WidgetsBindingObserver {
+  Timer? _refreshTimer;
+  bool _refreshing = false;
+  bool _active = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    _refreshTimer = Timer.periodic(const Duration(seconds: 3), (_) => _refresh());
+  }
+
+  Future<void> _refresh() async {
+    if (!mounted || !_active || _refreshing || ModalRoute.of(context)?.isCurrent == false) return;
+    _refreshing = true;
+    try {
+      await Future.wait([
+        ref.read(requestsControllerProvider.notifier).refresh(),
+
+      ]);
+    } on Exception {
+      // Keep the last successful list visible; the next refresh retries.
+    } finally { _refreshing = false; }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _active = state == AppLifecycleState.resumed;
+    if (_active) _refresh();
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     final palette = Palette.of(context);
     final text = Theme.of(context).textTheme;
     final async = ref.watch(requestsControllerProvider);
@@ -91,6 +146,7 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
     try {
       if (accept) {
         final matchId = await controller.accept(widget.request);
+<<<<<<< HEAD
         messenger.showSnackBar(
           SnackBar(
             content: Text('Connected with ${widget.request.user.displayName}'),
@@ -100,6 +156,9 @@ class _RequestCardState extends ConsumerState<_RequestCard> {
             ),
           ),
         );
+=======
+        router.push('/chat/$matchId');
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       } else {
         await controller.decline(widget.request);
       }

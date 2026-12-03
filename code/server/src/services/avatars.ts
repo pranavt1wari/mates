@@ -11,7 +11,11 @@ export function avatarFor(seedId: string, name: string): string {
   const hash = [...`${seedId}${name}`].reduce((a, c) => a + c.charCodeAt(0), 0);
   const style = STYLES[hash % STYLES.length];
   const background = BACKGROUNDS[hash % BACKGROUNDS.length];
+<<<<<<< HEAD
   const seed = encodeURIComponent(name || seedId);
+=======
+  const seed = encodeURIComponent(seedId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   return `https://api.dicebear.com/9.x/${style}/png?seed=${seed}&size=400&backgroundColor=${background}&backgroundType=gradientLinear`;
 }

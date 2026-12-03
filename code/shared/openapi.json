@@ -45,6 +45,10 @@
                 "properties": {
                   "identifier": {
                     "minLength": 3,
+<<<<<<< HEAD
+=======
+                    "maxLength": 254,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     "description": "Email or E.164 phone number",
                     "type": "string"
                   }
@@ -114,6 +118,10 @@
                 "properties": {
                   "identifier": {
                     "minLength": 3,
+<<<<<<< HEAD
+=======
+                    "maxLength": 254,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     "type": "string"
                   },
                   "code": {
@@ -472,6 +480,125 @@
             }
           }
         }
+<<<<<<< HEAD
+=======
+      },
+      "delete": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "confirmation"
+                ],
+                "properties": {
+                  "confirmation": {
+                    "type": "string",
+                    "enum": [
+                      "DELETE"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/taste/import": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "items"
+                ],
+                "properties": {
+                  "items": {
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "domain",
+                        "key",
+                        "label"
+                      ],
+                      "properties": {
+                        "domain": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "enum": [
+                                "music"
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "enum": [
+                                "movie"
+                              ]
+                            },
+                            {
+                              "type": "string",
+                              "enum": [
+                                "book"
+                              ]
+                            }
+                          ]
+                        },
+                        "key": {
+                          "minLength": 1,
+                          "maxLength": 300,
+                          "type": "string"
+                        },
+                        "label": {
+                          "minLength": 1,
+                          "maxLength": 160,
+                          "type": "string"
+                        },
+                        "meta": {
+                          "type": "object",
+                          "properties": {
+                            "genres": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "year": {
+                              "type": "integer"
+                            },
+                            "creator": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       }
     },
     "/taste/search": {
@@ -1382,6 +1509,204 @@
         }
       }
     },
+<<<<<<< HEAD
+=======
+    "/me/taste-story": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "patch": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "vibe"
+                ],
+                "properties": {
+                  "vibe": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "auto"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "married"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "open"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "situationship"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "heartbreak"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "discovery"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/taste-capsules": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/taste-capsules/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/matches/{id}/plot-twist": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/matches/{id}/plot-twist/answers": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "roundId",
+                  "answers"
+                ],
+                "properties": {
+                  "roundId": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "answers": {
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "type": "array",
+                    "items": {
+                      "minimum": 0,
+                      "maximum": 2,
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     "/me/privacy": {
       "get": {
         "tags": [
@@ -1619,12 +1944,30 @@
                                     "type": "null"
                                   }
                                 ]
+<<<<<<< HEAD
+=======
+                              },
+                              "details": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "isDemo": {
+                                "type": "boolean"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                               }
                             }
                           },
                           "overallScore": {
                             "type": "integer"
                           },
+<<<<<<< HEAD
+=======
+                          "evidenceItems": {
+                            "type": "integer"
+                          },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                           "music": {
                             "anyOf": [
                               {
@@ -1960,12 +2303,30 @@
                               "type": "null"
                             }
                           ]
+<<<<<<< HEAD
+=======
+                        },
+                        "details": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "isDemo": {
+                          "type": "boolean"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                         }
                       }
                     },
                     "overallScore": {
                       "type": "integer"
                     },
+<<<<<<< HEAD
+=======
+                    "evidenceItems": {
+                      "type": "integer"
+                    },
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     "music": {
                       "anyOf": [
                         {
@@ -2116,6 +2477,14 @@
                 ],
                 "properties": {
                   "targetId": {
+<<<<<<< HEAD
+=======
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "message": {
+                    "maxLength": 400,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     "type": "string"
                   },
                   "direction": {
@@ -2292,6 +2661,18 @@
                                     "type": "null"
                                   }
                                 ]
+<<<<<<< HEAD
+=======
+                              },
+                              "details": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "isDemo": {
+                                "type": "boolean"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                               }
                             }
                           },
@@ -2340,6 +2721,18 @@
         "parameters": [
           {
             "schema": {
+<<<<<<< HEAD
+=======
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "required": false
+          },
+          {
+            "schema": {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               "type": "string"
             },
             "in": "path",
@@ -2360,7 +2753,12 @@
                 "schema": {
                   "type": "object",
                   "required": [
+<<<<<<< HEAD
                     "messages"
+=======
+                    "messages",
+                    "nextCursor"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   ],
                   "properties": {
                     "messages": {
@@ -2392,6 +2790,19 @@
                           }
                         }
                       }
+<<<<<<< HEAD
+=======
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     }
                   }
                 }
@@ -2418,6 +2829,14 @@
                     "minLength": 1,
                     "maxLength": 2000,
                     "type": "string"
+<<<<<<< HEAD
+=======
+                  },
+                  "clientId": {
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "type": "string"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   }
                 }
               }
@@ -2627,6 +3046,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "/profiles": {
       "post": {
         "summary": "Create a synthetic profile that joins the matching pool.",
@@ -3025,6 +3445,8 @@
         }
       }
     },
+=======
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     "/connections/requests": {
       "get": {
         "summary": "Connection requests waiting on you.",
@@ -4737,6 +5159,18 @@
         "parameters": [
           {
             "schema": {
+<<<<<<< HEAD
+=======
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "query",
+            "name": "before",
+            "required": false
+          },
+          {
+            "schema": {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               "type": "string"
             },
             "in": "path",
@@ -4757,7 +5191,12 @@
                 "schema": {
                   "type": "object",
                   "required": [
+<<<<<<< HEAD
                     "messages"
+=======
+                    "messages",
+                    "nextCursor"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   ],
                   "properties": {
                     "messages": {
@@ -4819,6 +5258,19 @@
                           }
                         }
                       }
+<<<<<<< HEAD
+=======
+                    },
+                    "nextCursor": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     }
                   }
                 }
@@ -4845,6 +5297,14 @@
                     "minLength": 1,
                     "maxLength": 2000,
                     "type": "string"
+<<<<<<< HEAD
+=======
+                  },
+                  "clientId": {
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "type": "string"
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   }
                 }
               }
@@ -5398,6 +5858,519 @@
           }
         }
       }
+<<<<<<< HEAD
+=======
+    },
+    "/matches/{id}/participant": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/matches/{id}/recommendations": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain",
+                  "title"
+                ],
+                "properties": {
+                  "domain": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "music"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "movie"
+                        ]
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          "book"
+                        ]
+                      }
+                    ]
+                  },
+                  "title": {
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "type": "string"
+                  },
+                  "note": {
+                    "maxLength": 600,
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/recommendations/{id}": {
+      "patch": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "tried",
+                  "reflection"
+                ],
+                "properties": {
+                  "tried": {
+                    "type": "boolean"
+                  },
+                  "reflection": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/communities/{id}/events": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "description",
+                  "startsAt"
+                ],
+                "properties": {
+                  "title": {
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "type": "string"
+                  },
+                  "description": {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  "startsAt": {
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/events/{id}/rsvp": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "attending"
+                ],
+                "properties": {
+                  "attending": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/events/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/recap": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/preferences": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "patch": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "paused",
+                  "details"
+                ],
+                "properties": {
+                  "paused": {
+                    "type": "boolean"
+                  },
+                  "notifications": {
+                    "type": "boolean"
+                  },
+                  "details": {
+                    "type": "object",
+                    "required": [
+                      "pinned",
+                      "currently",
+                      "prompt"
+                    ],
+                    "properties": {
+                      "pinned": {
+                        "maxLength": 500,
+                        "type": "string"
+                      },
+                      "currently": {
+                        "maxLength": 500,
+                        "type": "string"
+                      },
+                      "prompt": {
+                        "maxLength": 500,
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/sessions/revoke": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/blocks": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/blocks/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/me/export": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/drops/{id}/comments": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      },
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "content",
+                  "spoiler"
+                ],
+                "properties": {
+                  "content": {
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  "spoiler": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/comments/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+    },
+    "/discovery/pass/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "in": "path",
+            "name": "id",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response"
+          }
+        }
+      }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     }
   }
 }

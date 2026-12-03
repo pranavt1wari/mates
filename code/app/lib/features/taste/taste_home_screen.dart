@@ -8,6 +8,10 @@ import '../../widgets/entrance.dart';
 import '../auth/auth_controller.dart';
 import 'taste_controller.dart';
 import 'taste_models.dart';
+<<<<<<< HEAD
+=======
+import 'music_power_card.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 /// The post-sign-in home: build your taste profile. Each domain is a real
 /// destination, not a decorative tile.
@@ -44,38 +48,144 @@ class TasteHomeScreen extends ConsumerWidget {
                           children: [
                             Text(
                               'Hey ${user?.displayName ?? 'there'}',
+<<<<<<< HEAD
                               style: text.bodyMedium?.copyWith(color: Palette.of(context).muted),
                             ),
                             const SizedBox(height: 6),
                             Text('Your taste profile', style: text.headlineMedium),
+=======
+                              style: text.bodyMedium?.copyWith(
+                                color: Palette.of(context).muted,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Your taste profile',
+                              style: text.headlineMedium,
+                            ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                           ],
                         ),
                       ),
                       IconButton(
                         tooltip: 'Settings',
                         onPressed: () => context.push('/settings'),
+<<<<<<< HEAD
                         icon: Icon(Icons.settings_rounded,
                             size: 21, color: Palette.of(context).muted),
+=======
+                        icon: Icon(
+                          Icons.settings_rounded,
+                          size: 21,
+                          color: Palette.of(context).muted,
+                        ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                       ),
                     ],
                   ),
                   const SizedBox(height: 26),
+<<<<<<< HEAD
+=======
+                  ref
+                      .watch(musicPowerProvider)
+                      .when(
+                        data: (power) => Padding(
+                          padding: const EdgeInsets.only(bottom: 24),
+                          child: MusicPowerCard(
+                            power: power,
+                            onTap: () => context.push('/taste/music'),
+                          ),
+                        ),
+                        loading: () => const SizedBox.shrink(),
+                        error: (_, _) => const SizedBox.shrink(),
+                      ),
+                  Semantics(
+                    button: true,
+                    child: InkWell(
+                      onTap: () => context.push('/taste-wrapped'),
+                      borderRadius: BorderRadius.circular(24),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD5FF5F),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: const Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'MATES ORIGINAL',
+                              style: TextStyle(
+                                color: Color(0xFF17131F),
+                                fontSize: 10,
+                                letterSpacing: 2,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            SizedBox(height: 10),
+                            Text(
+                              'Your taste has lore.',
+                              style: TextStyle(
+                                color: Color(0xFF17131F),
+                                fontSize: 30,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: -1,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              'Your Wrapped. Your taste relationship. Your next era.',
+                              style: TextStyle(color: Color(0xFF17131F)),
+                            ),
+                            SizedBox(height: 16),
+                            Text(
+                              'OPEN TASTE WRAPPED  ↗',
+                              style: TextStyle(
+                                color: Color(0xFF17131F),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   tasteAsync.when(
                     loading: () => const _LoadingBlock(),
                     error: (err, _) => _ErrorBlock(
                       message: '$err',
+<<<<<<< HEAD
                       onRetry: () => ref.read(tasteControllerProvider.notifier).refresh(),
+=======
+                      onRetry: () =>
+                          ref.read(tasteControllerProvider.notifier).refresh(),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     ),
                     data: (profile) => Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Entrance(child: _CompletenessCard(profile: profile)),
                         const SizedBox(height: 22),
+<<<<<<< HEAD
                         Text('SOURCES', style: text.labelSmall?.copyWith(
                           color: Palette.of(context).muted,
                           letterSpacing: 1.4,
                           fontWeight: FontWeight.w600,
                         )),
+=======
+                        Text(
+                          'SOURCES',
+                          style: text.labelSmall?.copyWith(
+                            color: Palette.of(context).muted,
+                            letterSpacing: 1.4,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                         const SizedBox(height: 12),
                         ...staggered([
                           for (final domain in TasteDomain.values)
@@ -84,7 +194,12 @@ class TasteHomeScreen extends ConsumerWidget {
                               child: _DomainRow(
                                 domain: domain,
                                 taste: profile[domain],
+<<<<<<< HEAD
                                 onTap: () => context.push('/taste/${domain.id}'),
+=======
+                                onTap: () =>
+                                    context.push('/taste/${domain.id}'),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                               ),
                             ),
                         ]),
@@ -130,14 +245,27 @@ class _CompletenessCard extends StatelessWidget {
               children: [
                 Text(
                   done ? 'Ready to match' : '$percent% complete',
+<<<<<<< HEAD
                   style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+=======
+                  style: text.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                 ),
                 const SizedBox(height: 5),
                 Text(
                   done
                       ? 'Your profile has enough signal to find good matches.'
                       : 'Add a few favourites in each area — the more specific, the better the match.',
+<<<<<<< HEAD
                   style: text.bodySmall?.copyWith(color: Palette.of(context).muted, height: 1.4),
+=======
+                  style: text.bodySmall?.copyWith(
+                    color: Palette.of(context).muted,
+                    height: 1.4,
+                  ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                 ),
               ],
             ),
@@ -185,7 +313,15 @@ class _ProgressRing extends StatelessWidget {
 }
 
 class _DomainRow extends StatelessWidget {
+<<<<<<< HEAD
   const _DomainRow({required this.domain, required this.taste, required this.onTap});
+=======
+  const _DomainRow({
+    required this.domain,
+    required this.taste,
+    required this.onTap,
+  });
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   final TasteDomain domain;
   final DomainTaste taste;
@@ -221,7 +357,13 @@ class _DomainRow extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
+<<<<<<< HEAD
                 color: count > 0 ? domain.color.withValues(alpha: 0.35) : Palette.of(context).surfaceHigh,
+=======
+                color: count > 0
+                    ? domain.color.withValues(alpha: 0.35)
+                    : Palette.of(context).surfaceHigh,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               ),
             ),
             child: Row(
@@ -240,13 +382,28 @@ class _DomainRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+<<<<<<< HEAD
                       Text(domain.label,
                           style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+=======
+                      Text(
+                        domain.label,
+                        style: text.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                       const SizedBox(height: 3),
                       Text(
                         status,
                         style: text.bodySmall?.copyWith(
+<<<<<<< HEAD
                           color: taste.available ? Palette.of(context).muted : Palette.of(context).movie,
+=======
+                          color: taste.available
+                              ? Palette.of(context).muted
+                              : Palette.of(context).movie,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                         ),
                       ),
                       if (taste.available && count > 0) ...[
@@ -265,7 +422,15 @@ class _DomainRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
+<<<<<<< HEAD
                 Icon(Icons.chevron_right_rounded, color: Palette.of(context).muted, size: 20),
+=======
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: Palette.of(context).muted,
+                  size: 20,
+                ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               ],
             ),
           ),
@@ -280,6 +445,7 @@ class _LoadingBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
+<<<<<<< HEAD
         padding: EdgeInsets.symmetric(vertical: 60),
         child: Center(
           child: SizedBox(
@@ -289,6 +455,20 @@ class _LoadingBlock extends StatelessWidget {
           ),
         ),
       );
+=======
+    padding: EdgeInsets.symmetric(vertical: 60),
+    child: Center(
+      child: SizedBox(
+        height: 22,
+        width: 22,
+        child: CircularProgressIndicator(
+          strokeWidth: 2,
+          color: Palette.of(context).muted,
+        ),
+      ),
+    ),
+  );
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 class _ErrorBlock extends StatelessWidget {
@@ -308,6 +488,7 @@ class _ErrorBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+<<<<<<< HEAD
           Text("Couldn't load your taste profile",
               style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
@@ -316,6 +497,18 @@ class _ErrorBlock extends StatelessWidget {
                   .textTheme
                   .bodySmall
                   ?.copyWith(color: Palette.of(context).muted)),
+=======
+          Text(
+            "Couldn't load your taste profile",
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            message,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: Palette.of(context).muted),
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
           const SizedBox(height: 14),
           OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
         ],

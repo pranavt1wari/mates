@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import { assertUnblocked } from './access.js';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import type { Db } from '../db/index.js';
 import { ApiError } from '../lib/errors.js';
 import { newId, orderPair } from '../lib/ids.js';
@@ -28,6 +32,10 @@ export async function requestConnection(
     throw ApiError.badRequest('self_request', "You can't connect with yourself.");
   }
 
+<<<<<<< HEAD
+=======
+  await assertUnblocked(db, requesterId, recipientId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   // Did they already ask us? Then this is an acceptance.
   const { rows: incoming } = await db.query<{ id: string }>(
     `SELECT id FROM connection_requests
@@ -92,6 +100,10 @@ export async function acceptConnection(
   if (request.recipient_id !== actorId) {
     throw ApiError.forbidden('not_yours', 'That request was not sent to you.');
   }
+<<<<<<< HEAD
+=======
+  await assertUnblocked(db, request.requester_id, actorId);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   if (request.status !== 'pending') {
     throw ApiError.badRequest('already_answered', 'That request has already been answered.');
   }

@@ -1,5 +1,37 @@
 import 'package:flutter/material.dart';
 
+<<<<<<< HEAD
+=======
+class _MatesPageTransitionBuilder extends PageTransitionsBuilder {
+  const _MatesPageTransitionBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: Tween<double>(begin: 0.0, end: 1.0).animate(curved),
+      child: SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0.035, 0),
+          end: Offset.zero,
+        ).animate(curved),
+        child: child,
+      ),
+    );
+  }
+}
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 /// MATES' visual language.
 ///
 /// The product is about the texture of what someone loves, so the surface stays
@@ -66,6 +98,19 @@ ThemeData buildDarkTheme() {
   final base = ThemeData.dark(useMaterial3: true);
 
   return base.copyWith(
+<<<<<<< HEAD
+=======
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: _MatesPageTransitionBuilder(),
+        TargetPlatform.iOS: _MatesPageTransitionBuilder(),
+        TargetPlatform.macOS: _MatesPageTransitionBuilder(),
+        TargetPlatform.linux: _MatesPageTransitionBuilder(),
+        TargetPlatform.windows: _MatesPageTransitionBuilder(),
+        TargetPlatform.fuchsia: _MatesPageTransitionBuilder(),
+      },
+    ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     scaffoldBackgroundColor: MateColors.ink,
     colorScheme: base.colorScheme.copyWith(
       primary: MateColors.music,
@@ -89,12 +134,35 @@ ThemeData buildDarkTheme() {
             fontWeight: FontWeight.w700,
             letterSpacing: -0.7,
           ),
+<<<<<<< HEAD
           titleLarge: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600, letterSpacing: -0.3),
           titleMedium: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -0.2),
           titleSmall: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
           bodyMedium: const TextStyle(fontSize: 15, height: 1.45),
           bodySmall: const TextStyle(fontSize: 13.5, height: 1.4),
           labelSmall: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+=======
+          titleLarge: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.3,
+          ),
+          titleMedium: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+          ),
+          titleSmall: const TextStyle(
+            fontSize: 15.5,
+            fontWeight: FontWeight.w600,
+          ),
+          bodyMedium: const TextStyle(fontSize: 15, height: 1.45),
+          bodySmall: const TextStyle(fontSize: 13.5, height: 1.4),
+          labelSmall: const TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         )
         .apply(bodyColor: MateColors.cream, displayColor: MateColors.cream),
     inputDecorationTheme: InputDecorationTheme(
@@ -139,17 +207,41 @@ ThemeData buildDarkTheme() {
       contentTextStyle: TextStyle(color: MateColors.cream),
       behavior: SnackBarBehavior.floating,
     ),
+<<<<<<< HEAD
     dividerTheme: const DividerThemeData(color: MateColors.stroke, thickness: 1, space: 1),
   );
 }
 
 
+=======
+    dividerTheme: const DividerThemeData(
+      color: MateColors.stroke,
+      thickness: 1,
+      space: 1,
+    ),
+  );
+}
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 /// Light theme. Same geometry and type scale as dark — only the palette moves,
 /// so a screen looks like the same screen in either mode.
 ThemeData buildLightTheme() {
   final base = ThemeData.light(useMaterial3: true);
 
   return base.copyWith(
+<<<<<<< HEAD
+=======
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: _MatesPageTransitionBuilder(),
+        TargetPlatform.iOS: _MatesPageTransitionBuilder(),
+        TargetPlatform.macOS: _MatesPageTransitionBuilder(),
+        TargetPlatform.linux: _MatesPageTransitionBuilder(),
+        TargetPlatform.windows: _MatesPageTransitionBuilder(),
+        TargetPlatform.fuchsia: _MatesPageTransitionBuilder(),
+      },
+    ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     scaffoldBackgroundColor: MateLight.ink,
     colorScheme: base.colorScheme.copyWith(
       primary: MateLight.music,
@@ -160,6 +252,7 @@ ThemeData buildLightTheme() {
     textTheme: base.textTheme
         .copyWith(
           displaySmall: const TextStyle(
+<<<<<<< HEAD
             fontSize: 36, height: 1.08, fontWeight: FontWeight.w700, letterSpacing: -1.1),
           headlineMedium: const TextStyle(
             fontSize: 27, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -0.7),
@@ -169,6 +262,39 @@ ThemeData buildLightTheme() {
           bodyMedium: const TextStyle(fontSize: 15, height: 1.45),
           bodySmall: const TextStyle(fontSize: 13.5, height: 1.4),
           labelSmall: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+=======
+            fontSize: 36,
+            height: 1.08,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -1.1,
+          ),
+          headlineMedium: const TextStyle(
+            fontSize: 27,
+            height: 1.15,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.7,
+          ),
+          titleLarge: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.3,
+          ),
+          titleMedium: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+          ),
+          titleSmall: const TextStyle(
+            fontSize: 15.5,
+            fontWeight: FontWeight.w600,
+          ),
+          bodyMedium: const TextStyle(fontSize: 15, height: 1.45),
+          bodySmall: const TextStyle(fontSize: 13.5, height: 1.4),
+          labelSmall: const TextStyle(
+            fontSize: 11.5,
+            fontWeight: FontWeight.w600,
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         )
         .apply(bodyColor: MateLight.cream, displayColor: MateLight.cream),
     inputDecorationTheme: InputDecorationTheme(
@@ -213,7 +339,15 @@ ThemeData buildLightTheme() {
       contentTextStyle: TextStyle(color: MateLight.cream),
       behavior: SnackBarBehavior.floating,
     ),
+<<<<<<< HEAD
     dividerTheme: const DividerThemeData(color: MateLight.stroke, thickness: 1, space: 1),
+=======
+    dividerTheme: const DividerThemeData(
+      color: MateLight.stroke,
+      thickness: 1,
+      space: 1,
+    ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   );
 }
 
@@ -228,7 +362,12 @@ class Palette {
 
   Color get ink => dark ? MateColors.ink : MateLight.ink;
   Color get surface => dark ? MateColors.surface : MateLight.surface;
+<<<<<<< HEAD
   Color get surfaceHigh => dark ? MateColors.surfaceHigh : MateLight.surfaceHigh;
+=======
+  Color get surfaceHigh =>
+      dark ? MateColors.surfaceHigh : MateLight.surfaceHigh;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   Color get stroke => dark ? MateColors.stroke : MateLight.stroke;
   Color get text => dark ? MateColors.cream : MateLight.cream;
   Color get muted => dark ? MateColors.muted : MateLight.muted;
@@ -239,14 +378,26 @@ class Palette {
 
   Color forScore(int score) {
     if (score >= 75) return music;
+<<<<<<< HEAD
     if (score >= 50) return dark ? const Color(0xFFCFE36F) : const Color(0xFF7A8F14);
+=======
+    if (score >= 50)
+      return dark ? const Color(0xFFCFE36F) : const Color(0xFF7A8F14);
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     if (score >= 30) return movie;
     return faint;
   }
 
   Color domain(String id) => switch (id) {
+<<<<<<< HEAD
         'movie' => movie,
         'book' => book,
         _ => music,
       };
+=======
+    'movie' => movie,
+    'book' => book,
+    _ => music,
+  };
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }

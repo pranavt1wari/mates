@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'discovery_repository.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -121,6 +125,18 @@ class _CardStackState extends ConsumerState<_CardStack> {
   double get _progress => (_drag.dx / 140).clamp(-1.0, 1.0);
 
   Future<void> _commit(CompatibilityCard card, bool like) async {
+<<<<<<< HEAD
+=======
+    if(_settling)return;
+    final router = GoRouter.of(context);
+    String? message;
+    if(like){
+      setState(()=>_settling=true);
+      final input=TextEditingController();
+      message=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Start with something in common'),content:TextField(controller:input,maxLength:400,maxLines:3,decoration:const InputDecoration(hintText:'Want to trade a recommendation?',labelText:'Optional note')),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Cancel')),FilledButton(onPressed:()=>Navigator.pop(ctx,input.text.trim()),child:const Text('Send request'))]));
+      input.dispose();if(!mounted)return;setState(()=>_settling=false);if(message==null)return;
+    }
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     setState(() {
       _settling = true;
       _drag = Offset(like ? 600 : -600, _drag.dy);
@@ -129,6 +145,7 @@ class _CardStackState extends ConsumerState<_CardStack> {
     if (!mounted) return;
     setState(() {
       _drag = Offset.zero;
+<<<<<<< HEAD
       _settling = false;
     });
 
@@ -139,6 +156,27 @@ class _CardStackState extends ConsumerState<_CardStack> {
     if (outcome.matchId != null) {
       _celebrate(card);
     } else if (outcome.requested) {
+=======
+    });
+
+    late final SwipeOutcome outcome;
+    try { outcome = await ref.read(discoveryControllerProvider.notifier).swipe(card, like: like, message: message); }
+    on ApiException catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.message)));return;}
+    finally {if(mounted)setState(()=>_settling=false);}
+    if (outcome.matchId != null) {
+      router.push('/chat/${outcome.matchId}');
+      return;
+    }
+    if (!mounted) return;
+
+    if(!like){
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:const Text('Profile passed'),action:SnackBarAction(label:'Undo',onPressed:()async{
+        try {await ref.read(authRepositoryProvider).client.delete('/discovery/pass/${card.user.id}');await ref.read(discoveryControllerProvider.notifier).refresh();}
+        on ApiException catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.message)));}
+      })));
+    }
+    if (outcome.requested) {
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       // Connections are opt-in: the like is a request until they accept.
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Request sent to ${card.user.displayName}')),
@@ -146,6 +184,7 @@ class _CardStackState extends ConsumerState<_CardStack> {
     }
   }
 
+<<<<<<< HEAD
   void _celebrate(CompatibilityCard card) {
     showDialog<void>(
       context: context,
@@ -153,6 +192,8 @@ class _CardStackState extends ConsumerState<_CardStack> {
     );
   }
 
+=======
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   @override
   Widget build(BuildContext context) {
     final cards = widget.cards;
@@ -525,6 +566,7 @@ class _SharedChips extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
 class _MatchDialog extends StatelessWidget {
   const _MatchDialog({required this.card});
 
@@ -570,6 +612,8 @@ class _MatchDialog extends StatelessWidget {
   }
 }
 
+=======
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 /// Shown once the queue is worked through. Refresh here has to actually do
 /// something — plain refetching returns the same empty list — so it clears
 /// past passes, and offers to generate more people if that isn't enough.

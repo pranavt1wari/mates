@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'account_screen.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,9 +9,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/settings_controller.dart';
 import '../../core/theme.dart';
 import '../../widgets/page_shell.dart';
+<<<<<<< HEAD
 import '../../core/api/api_exception.dart';
 import '../auth/auth_controller.dart';
 import '../discovery/discovery_controller.dart';
+=======
+import '../auth/auth_controller.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -100,10 +108,18 @@ class SettingsScreen extends ConsumerWidget {
                   onTap: () => context.push('/saved'),
                 ),
                 const SizedBox(height: 9),
+<<<<<<< HEAD
                 const _ExpandPoolRow(),
 
                 const SizedBox(height: 22),
                 _Label('ACCOUNT'),
+=======
+
+
+                const SizedBox(height: 22),
+                _Label('ACCOUNT'),
+                ListTile(leading: const Icon(Icons.manage_accounts), title: const Text('Profile & privacy'), subtitle: const Text('Taste, visibility, blocked accounts and your data'), onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AccountScreen()))),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                 const SizedBox(height: 10),
                 _Row(
                   icon: Icons.logout_rounded,
@@ -268,6 +284,7 @@ class _Row extends StatelessWidget {
     );
   }
 }
+<<<<<<< HEAD
 
 
 /// Generates more people shaped by your taste. The pool is built for you rather
@@ -343,3 +360,5 @@ class _ExpandPoolRowState extends ConsumerState<_ExpandPoolRow> {
     );
   }
 }
+=======
+>>>>>>> f0b5a70 (Mateswrap hosted demo)

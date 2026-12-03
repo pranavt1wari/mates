@@ -55,10 +55,18 @@ class CurrentUser {
 }
 
 class OtpRequestResult {
+<<<<<<< HEAD
   const OtpRequestResult({required this.channel, required this.expiresInSeconds, this.devCode});
 
   final String channel;
   final int expiresInSeconds;
+=======
+  const OtpRequestResult({required this.channel, required this.expiresInSeconds, required this.delivery, this.devCode});
+
+  final String channel;
+  final int expiresInSeconds;
+  final String delivery;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   /// Only ever populated by a development server (DEV_ECHO_OTP). When present
   /// the OTP screen prefills it so the loop is testable with no SMS provider.
@@ -67,6 +75,10 @@ class OtpRequestResult {
   factory OtpRequestResult.fromJson(Map<String, dynamic> json) => OtpRequestResult(
         channel: json['channel'] as String? ?? 'email',
         expiresInSeconds: json['expiresInSeconds'] as int? ?? 600,
+<<<<<<< HEAD
+=======
+        delivery: json['delivery'] as String? ?? 'local',
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         devCode: json['devCode'] as String?,
       );
 }

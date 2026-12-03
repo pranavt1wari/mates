@@ -13,7 +13,11 @@ import 'package:mates_app/core/api/api_exception.dart';
 /// Skips itself (rather than failing) when the server isn't up, so the default
 /// `flutter test` run stays green on a machine with no backend.
 void main() {
+<<<<<<< HEAD
   const baseUrl = 'http://172.16.79.195:4000';
+=======
+  const baseUrl = String.fromEnvironment('WAVELENGTH_API_URL', defaultValue: 'http://127.0.0.1:4000');
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
   late bool serverUp;
 
   setUpAll(() async {
@@ -22,6 +26,10 @@ void main() {
       serverUp = true;
     } on ApiException {
       serverUp = false;
+<<<<<<< HEAD
+=======
+      if (const bool.fromEnvironment('REQUIRE_API')) rethrow;
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     }
   });
 
@@ -112,7 +120,11 @@ void main() {
 
   test('surfaces a friendly message when the API is unreachable', () async {
     await expectLater(
+<<<<<<< HEAD
       ApiClient(baseUrl: 'http://172.16.79.195:1').get('/health'),
+=======
+      ApiClient(baseUrl: 'http://127.0.0.1:1').get('/health'),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       throwsA(isA<ApiException>()
           .having((e) => e.code, 'code', 'network_unreachable')
           .having((e) => e.message, 'message', contains("Can't reach MATES"))),

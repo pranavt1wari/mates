@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+import 'discussion_screen.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -244,6 +248,10 @@ class DropCard extends ConsumerWidget {
                 onTap: () =>
                     ref.read(dropsControllerProvider.notifier).toggle(drop, 'like'),
               ),
+<<<<<<< HEAD
+=======
+              IconButton(tooltip: 'Discuss this drop', icon: const Icon(Icons.chat_bubble_outline), onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DiscussionScreen(dropId: drop.id, title: drop.itemLabel)))),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               const SizedBox(width: 16),
               _ReactButton(
                 icon: drop.savedByMe ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,

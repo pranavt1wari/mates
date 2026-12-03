@@ -9,6 +9,10 @@ import '../../widgets/taste_dna_radar.dart';
 import '../../core/api/api_exception.dart';
 import '../auth/auth_controller.dart';
 import '../taste/taste_models.dart';
+<<<<<<< HEAD
+=======
+import '../taste/music_power_card.dart';
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 import 'discovery_controller.dart';
 import 'discovery_models.dart';
 
@@ -21,7 +25,12 @@ class CompatibilityScreen extends ConsumerStatefulWidget {
   final String userId;
 
   @override
+<<<<<<< HEAD
   ConsumerState<CompatibilityScreen> createState() => _CompatibilityScreenState();
+=======
+  ConsumerState<CompatibilityScreen> createState() =>
+      _CompatibilityScreenState();
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 class _CompatibilityScreenState extends ConsumerState<CompatibilityScreen> {
@@ -39,15 +48,30 @@ class _CompatibilityScreenState extends ConsumerState<CompatibilityScreen> {
             child: SizedBox(
               height: 22,
               width: 22,
+<<<<<<< HEAD
               child: CircularProgressIndicator(strokeWidth: 2, color: Palette.of(context).muted),
+=======
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Palette.of(context).muted,
+              ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ),
           ),
           error: (err, _) => Center(
             child: Padding(
               padding: const EdgeInsets.all(28),
+<<<<<<< HEAD
               child: Text('$err',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Palette.of(context).muted)),
+=======
+              child: Text(
+                '$err',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Palette.of(context).muted),
+              ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ),
           ),
           data: (card) => SingleChildScrollView(
@@ -56,6 +80,29 @@ class _CompatibilityScreenState extends ConsumerState<CompatibilityScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Entrance(child: _Header(card: card)),
+<<<<<<< HEAD
+=======
+                  if (card.user.musicPower?['score'] != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: MusicPowerCard(power: card.user.musicPower!),
+                    ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Taste similarity · ${card.evidenceItems < 5
+                        ? 'Limited'
+                        : card.evidenceItems < 15
+                        ? 'Growing'
+                        : 'Broader'} evidence (${card.evidenceItems} comparable favourites)',
+                  ),
+                  for (final entry in card.user.details.entries)
+                    if (entry.value.toString().trim().isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text('${entry.key}: ${entry.value}'),
+                      ),
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                   const SizedBox(height: 26),
                   Entrance(
                     delay: const Duration(milliseconds: 80),
@@ -118,8 +165,17 @@ class _Header extends StatelessWidget {
               ),
               if (card.user.city != null) ...[
                 const SizedBox(height: 4),
+<<<<<<< HEAD
                 Text(card.user.city!,
                     style: text.bodySmall?.copyWith(color: Palette.of(context).muted)),
+=======
+                Text(
+                  card.user.city!,
+                  style: text.bodySmall?.copyWith(
+                    color: Palette.of(context).muted,
+                  ),
+                ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               ],
               const SizedBox(height: 10),
               Row(
@@ -128,7 +184,14 @@ class _Header extends StatelessWidget {
                     if (card.scoreFor(domain) != null)
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
+<<<<<<< HEAD
                         child: _DomainPill(domain: domain, score: card.scoreFor(domain)!),
+=======
+                        child: _DomainPill(
+                          domain: domain,
+                          score: card.scoreFor(domain)!,
+                        ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                       ),
                 ],
               ),
@@ -159,8 +222,19 @@ class _DomainPill extends StatelessWidget {
         children: [
           Icon(domain.icon, size: 12, color: domain.color),
           const SizedBox(width: 5),
+<<<<<<< HEAD
           Text('$score',
               style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: domain.color)),
+=======
+          Text(
+            '$score',
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: domain.color,
+            ),
+          ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
         ],
       ),
     );
@@ -191,7 +265,14 @@ class _NarrativeBlock extends ConsumerWidget {
             child: SizedBox(
               height: 16,
               width: 16,
+<<<<<<< HEAD
               child: CircularProgressIndicator(strokeWidth: 2, color: Palette.of(context).faint),
+=======
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Palette.of(context).faint,
+              ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ),
           ),
         ),
@@ -201,9 +282,13 @@ class _NarrativeBlock extends ConsumerWidget {
         ),
         data: (narrative) => Text(
           narrative,
+<<<<<<< HEAD
           style: Theme.of(context)
               .textTheme
               .bodyMedium
+=======
+          style: Theme.of(context).textTheme.bodyMedium
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               ?.copyWith(height: 1.55, color: Palette.of(context).text),
         ),
       ),
@@ -271,7 +356,15 @@ class _ToggleRow extends StatelessWidget {
 }
 
 class _ToggleTab extends StatelessWidget {
+<<<<<<< HEAD
   const _ToggleTab({required this.label, required this.selected, required this.onTap});
+=======
+  const _ToggleTab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 
   final String label;
   final bool selected;
@@ -286,7 +379,13 @@ class _ToggleTab extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(vertical: 11),
           decoration: BoxDecoration(
+<<<<<<< HEAD
             color: selected ? Palette.of(context).surfaceHigh : Colors.transparent,
+=======
+            color: selected
+                ? Palette.of(context).surfaceHigh
+                : Colors.transparent,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
@@ -295,7 +394,13 @@ class _ToggleTab extends StatelessWidget {
             style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
+<<<<<<< HEAD
               color: selected ? Palette.of(context).text : Palette.of(context).muted,
+=======
+              color: selected
+                  ? Palette.of(context).text
+                  : Palette.of(context).muted,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ),
           ),
         ),
@@ -368,8 +473,15 @@ class _DomainSection extends StatelessWidget {
           for (final item in items)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
+<<<<<<< HEAD
               child: Text(item.label,
                   style: Theme.of(context).textTheme.bodyMedium),
+=======
+              child: Text(
+                item.label,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
             ),
         ],
       ),
@@ -386,7 +498,13 @@ class _DivergenceBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (card.divergences.isEmpty) {
+<<<<<<< HEAD
       return const _EmptyNote('No standout differences — you two are close to aligned.');
+=======
+      return const _EmptyNote(
+        'No standout differences — you two are close to aligned.',
+      );
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
     }
 
     final text = Theme.of(context).textTheme;
@@ -415,7 +533,14 @@ class _DivergenceBlock extends StatelessWidget {
                       item.heldBy == card.user.id
                           ? '${card.user.displayName} loves'
                           : 'You love',
+<<<<<<< HEAD
                       style: TextStyle(fontSize: 12, color: Palette.of(context).muted),
+=======
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Palette.of(context).muted,
+                      ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                     ),
                   ],
                 ),
@@ -426,7 +551,13 @@ class _DivergenceBlock extends StatelessWidget {
                   item.heldBy == card.user.id
                       ? "You've never touched it. Ask them to make the case."
                       : "They've never touched it. See if you can sell it.",
+<<<<<<< HEAD
                   style: text.bodySmall?.copyWith(color: Palette.of(context).faint),
+=======
+                  style: text.bodySmall?.copyWith(
+                    color: Palette.of(context).faint,
+                  ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                 ),
               ],
             ),
@@ -443,6 +574,7 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
+<<<<<<< HEAD
         text,
         style: TextStyle(
           fontSize: 11.5,
@@ -451,6 +583,16 @@ class _SectionLabel extends StatelessWidget {
           color: Palette.of(context).faint,
         ),
       );
+=======
+    text,
+    style: TextStyle(
+      fontSize: 11.5,
+      letterSpacing: 1.4,
+      fontWeight: FontWeight.w700,
+      color: Palette.of(context).faint,
+    ),
+  );
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 }
 
 class _EmptyNote extends StatelessWidget {
@@ -460,6 +602,7 @@ class _EmptyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
+<<<<<<< HEAD
         width: double.infinity,
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
@@ -472,6 +615,22 @@ class _EmptyNote extends StatelessWidget {
 }
 
 
+=======
+    width: double.infinity,
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(
+      color: Palette.of(context).surface,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: Palette.of(context).stroke),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(color: Palette.of(context).muted, fontSize: 13.5),
+    ),
+  );
+}
+
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
 /// Proposal 6.2: explainability satisfaction. Asking here, right under the
 /// explanation, is the only place the rating means anything — and it's the one
 /// evaluation metric with no data behind it otherwise.
@@ -494,7 +653,14 @@ class _ExplanationRatingState extends ConsumerState<_ExplanationRating> {
       await ref
           .read(authRepositoryProvider)
           .client
+<<<<<<< HEAD
           .post('/compatibility/${widget.userId}/rate', body: {'rating': value});
+=======
+          .post(
+            '/compatibility/${widget.userId}/rate',
+            body: {'rating': value},
+          );
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
       if (mounted) setState(() => _sent = true);
     } on ApiException {
       // A rating is optional feedback; failing to record it changes nothing
@@ -516,15 +682,29 @@ class _ExplanationRatingState extends ConsumerState<_ExplanationRating> {
               children: [
                 Icon(Icons.check_rounded, size: 15, color: palette.music),
                 const SizedBox(width: 7),
+<<<<<<< HEAD
                 Text('Thanks — that helps us tune the matching.',
                     style: text.bodySmall?.copyWith(color: palette.muted)),
+=======
+                Text(
+                  'Thanks — that helps us tune the matching.',
+                  style: text.bodySmall?.copyWith(color: palette.muted),
+                ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
               ],
             )
           : Row(
               children: [
                 Expanded(
+<<<<<<< HEAD
                   child: Text('Did that explain the match?',
                       style: text.bodySmall?.copyWith(color: palette.muted)),
+=======
+                  child: Text(
+                    'Did that explain the match?',
+                    style: text.bodySmall?.copyWith(color: palette.muted),
+                  ),
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                 ),
                 for (var i = 1; i <= 5; i++)
                   GestureDetector(
@@ -536,7 +716,13 @@ class _ExplanationRatingState extends ConsumerState<_ExplanationRating> {
                             ? Icons.star_rounded
                             : Icons.star_border_rounded,
                         size: 21,
+<<<<<<< HEAD
                         color: (_rating ?? 0) >= i ? palette.music : palette.faint,
+=======
+                        color: (_rating ?? 0) >= i
+                            ? palette.music
+                            : palette.faint,
+>>>>>>> f0b5a70 (Mateswrap hosted demo)
                       ),
                     ),
                   ),
